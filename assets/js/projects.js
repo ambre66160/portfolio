@@ -19,96 +19,85 @@ const safeAssetUrl = (value) => {
 
 const projectUrl = (slug) => `projet-detail/?slug=${encodeURIComponent(slug)}`;
 
-function technologyTags(technologies = []) {
-	const tags = element('div', 'tag-list');
-	technologies.forEach((technology) => tags.append(element('span', '', technology)));
-	return tags;
-}
-
-function featuredCard(project) {
-	const article = element('article', 'project-card');
+// Accueil : une carte qui flotte, la capture du projet en grand, le titre comme lien.
+function featuredCard(project, index) {
+	const article = element('article', 'drift-card');
+	article.style.setProperty('--drift', String(index));
 	const imageUrl = safeAssetUrl(project.image_hero);
-	if (imageUrl) {
-		const art = element('div', 'project-art project-art--eco project-art--data');
-		const image = element('img');
-		image.src = imageUrl;
-		image.alt = '';
-		image.loading = 'lazy';
-		image.decoding = 'async';
-		const discover = element('span', 'project-visual__discover', 'Découvrir le projet');
-		discover.setAttribute('aria-hidden', 'true');
-		art.append(image, element('span', 'project-art__wordmark', project.title), discover);
-		article.append(art);
-	} else {
-		const art = element('div', 'project-art project-art--placeholder');
-		art.setAttribute('role', 'img');
-		art.setAttribute('aria-label', `Aperçu du projet ${project.title}`);
-		art.append(element('span', '', Array.from(project.title || '?')[0] || '?'));
-		const discover = element('span', 'project-visual__discover', 'Découvrir le projet');
-		discover.setAttribute('aria-hidden', 'true');
-		art.append(element('strong', '', project.title), element('small', '', project.type), discover);
-		article.append(art);
-	}
-
-	const body = element('div', 'project-card__body');
-	const meta = element('div', 'project-card__meta');
-	meta.append(element('span', '', project.type), element('span', '', project.duration || ''));
-	body.append(meta, element('h3', '', project.title), element('p', 'project-card__role', project.role), element('p', '', project.subtitle), technologyTags(project.technologies));
-	const link = element('a', 'button button--project');
-	link.href = projectUrl(project.slug);
-	link.append(document.createTextNode('Découvrir le projet '), element('span', '', '↗'));
-	link.lastElementChild.setAttribute('aria-hidden', 'true');
-	body.append(link);
-	article.append(body);
-	return article;
-}
-
-function projectListCard(project, index) {
-	const article = element('article', `project-card project-card--${String(project.slug).replace(/[^a-z0-9-]/g, '')}`);
-	const visual = element('div', project.image_hero ? 'project-card__visual project-card__visual--image' : `project-card__visual project-card__visual--placeholder project-card__visual--${String(project.slug).replace(/[^a-z0-9-]/g, '')}`);
-	const imageUrl = safeAssetUrl(project.image_hero);
+	const shot = element('figure', 'drift-card__shot');
 	if (imageUrl) {
 		const image = element('img');
 		image.src = imageUrl;
 		image.alt = `Aperçu du projet ${project.title}`;
 		image.loading = 'lazy';
 		image.decoding = 'async';
-		visual.append(image);
+		shot.append(image);
 	} else {
-		visual.setAttribute('role', 'img');
-		visual.setAttribute('aria-label', `Aperçu graphique de ${project.title}`);
-		visual.append(element('span', 'project-placeholder__index', `${String(index + 1).padStart(2, '0')} / ÉTUDE DE CAS`), element('strong', '', project.title));
+		shot.classList.add('drift-card__shot--empty');
+		shot.append(element('span', '', project.title));
 	}
-	const caption = element('span', 'project-card__visual-caption', `${project.type} · ${project.duration || ''}`);
-	const discover = element('span', 'project-visual__discover', 'Découvrir le projet');
-	discover.setAttribute('aria-hidden', 'true');
-	visual.append(caption, discover);
 
-	const content = element('div', 'project-card__content');
-	const meta = element('div', 'project-card__meta');
-	meta.append(element('span', '', `${String(index + 1).padStart(2, '0')} / ${project.type}`), element('span', 'project-card__meta-dot'));
-	const technologies = element('ul', 'project-card__stack');
+	const body = element('div', 'drift-card__body');
+	const meta = element('p', 'drift-card__meta', [project.type, project.duration].filter(Boolean).join(', '));
+	const title = element('h3', 'drift-card__title');
+	const link = element('a', 'drift-card__link', project.title);
+	link.href = projectUrl(project.slug);
+	title.append(link);
+	const tags = element('ul', 'drift-card__tags');
+	tags.setAttribute('aria-label', 'Technologies utilisées');
+	(project.technologies || []).forEach((technology) => tags.append(element('li', '', technology)));
+	body.append(meta, title, element('p', 'drift-card__role', project.role), element('p', 'drift-card__text', project.subtitle), tags, element('span', 'drift-card__cta', 'Découvrir le projet'));
+	article.append(shot, body);
+	return article;
+}
+
+// Page Projets : une carte par projet, posée comme une feuille sur l'eau, l'image d'un côté, le texte de l'autre.
+function projectListCard(project, index) {
+	const article = element('article', 'pad-card');
+	article.style.setProperty('--pad', String(index));
+	const shot = element('figure', 'pad-card__shot');
+	const imageUrl = safeAssetUrl(project.image_hero);
+	if (imageUrl) {
+		const image = element('img');
+		image.src = imageUrl;
+		image.alt = `Aperçu du projet ${project.title}`;
+		image.loading = index < 2 ? 'eager' : 'lazy';
+		image.decoding = 'async';
+		shot.append(image);
+	} else {
+		shot.classList.add('pad-card__shot--empty');
+		shot.append(element('span', '', project.title));
+	}
+
+	const body = element('div', 'pad-card__body');
+	const title = element('h2', 'pad-card__title');
+	const link = element('a', 'pad-card__link', project.title);
+	link.href = projectUrl(project.slug);
+	title.append(link);
+	const technologies = element('ul', 'bubbles');
 	technologies.setAttribute('aria-label', 'Technologies utilisées');
 	(project.technologies || []).forEach((technology) => technologies.append(element('li', '', technology)));
-	const detailLink = element('a', 'project-detail-link project-card__main-link');
-	detailLink.href = projectUrl(project.slug);
-	detailLink.append(document.createTextNode("Lire l'étude de cas "), element('span', '', '→'));
-	detailLink.lastElementChild.setAttribute('aria-hidden', 'true');
-	content.append(meta, element('h2', '', project.title), element('p', 'project-card__role', project.role), element('p', 'project-card__description', project.subtitle), technologies, detailLink);
-
+	const actions = element('div', 'pad-card__actions');
+	actions.append(element('span', 'pad-card__cta', 'Lire l’étude de cas'));
 	(project.links || []).forEach((item) => {
 		const linkUrl = safeExternalUrl(item.url);
 		if (!linkUrl) return;
-		const link = element('a', 'project-detail-link');
-		link.href = linkUrl;
-		link.target = '_blank';
-		link.rel = 'noreferrer';
-		link.setAttribute('aria-label', `${item.label} (ouvre un nouvel onglet)`);
-		link.append(document.createTextNode(`${item.label} `), element('span', '', '↗'));
-		link.lastElementChild.setAttribute('aria-hidden', 'true');
-		content.append(link);
+		const external = element('a', 'pad-card__external', item.label);
+		external.href = linkUrl;
+		external.target = '_blank';
+		external.rel = 'noreferrer';
+		external.setAttribute('aria-label', `${item.label} (ouvre un nouvel onglet)`);
+		actions.append(external);
 	});
-	article.append(visual, content);
+	body.append(
+		element('p', 'pad-card__meta', [project.type, project.duration].filter(Boolean).join(', ')),
+		title,
+		element('p', 'pad-card__role', project.role),
+		element('p', 'pad-card__text', project.subtitle),
+		technologies,
+		actions,
+	);
+	article.append(shot, body);
 	return article;
 }
 
@@ -137,12 +126,12 @@ async function render(root, isHomePage) {
 		const projects = [...(await getProjects())].sort((a, b) => startTime(a) - startTime(b));
 		const visibleProjects = isHomePage ? projects.slice(-3) : projects;
 		const fragment = document.createDocumentFragment();
-		visibleProjects.forEach((project, index) => fragment.append(isHomePage ? featuredCard(project) : projectListCard(project, index)));
+		visibleProjects.forEach((project, index) => fragment.append(isHomePage ? featuredCard(project, index) : projectListCard(project, index)));
 		root.replaceChildren(fragment);
 		root.classList.toggle('is-empty', visibleProjects.length === 0);
 		root.classList.remove('is-error');
 		const count = document.querySelector('[data-project-count]');
-		if (count) count.textContent = `01 / ${String(projects.length).padStart(2, '0')} projets`;
+		if (count) count.textContent = `${projects.length} projets, du plus ancien au plus récent`;
 	} catch (error) {
 		root.replaceChildren(element('p', 'data-message', error.message));
 		root.classList.add('is-error');

@@ -3,156 +3,159 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1e0b0b">
+    <meta name="theme-color" content="#bfeee6">
     <meta name="description" content="Le portfolio d’Ambre, développeuse full stack. Parcours, compétences et projets web.">
     <link rel="canonical" href="https://ambre66160.github.io/portfolio/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ambre — Développeuse full stack">
-    <meta property="og:title" content="Ambre — Développeuse full stack">
+    <meta property="og:site_name" content="Ambre Florette, développeuse full stack">
+    <meta property="og:title" content="Ambre Florette, développeuse full stack">
     <meta property="og:description" content="Le portfolio d’Ambre : parcours, compétences et projets web.">
     <meta property="og:url" content="https://ambre66160.github.io/portfolio/">
     <meta property="og:image" content="https://ambre66160.github.io/portfolio/assets/images/femme.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Ambre — Développeuse full stack</title>
+    <title>Ambre Florette, développeuse full stack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="stylesheet" href="assets/css/about.css">
-    <link rel="stylesheet" href="assets/css/experience-carousel.css">
-    <script type="module" src="assets/js/main.js"></script>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=chubbo@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <script type="module" src="assets/js/home.js"></script>
 </head>
-<body class="home-page">
+<body class="home-page pond-page">
 <a class="skip-link" href="#main-content">Passer au contenu</a>
+
+<div class="water" data-pond aria-hidden="true"><canvas class="water__light" data-pond-canvas></canvas><canvas class="water__life" data-pond-life></canvas></div>
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <filter id="surface-ripple" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="2" seed="7" result="swell"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="swell" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="watercolour-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="paper"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="paper" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+</svg>
+
 <div data-site-header></div>
-<section class="hero" id="accueil" aria-labelledby="home-title">
-    <div class="hero__content">
-        <div class="hero__title-center">
-            <div class="hero__title-wrap">
-                <p class="hero__vertical">Développeuse <br> Full Stack</p>
-                <span class="hero__spark" aria-hidden="true">✦</span>
-                <h1 class="hero__title" id="home-title"><span>Port</span><span>Folio</span></h1>
-                <p class="hero__role">Du code utile. Des interfaces vivantes.</p>
-                <div class="hero__actions">
-                    <a class="button button--hero" href="projets/">Découvrir mes projets <span aria-hidden="true">→</span></a>
-                    <a class="button button--hero-secondary" href="contact/">Me contacter <span aria-hidden="true">↗</span></a>
-                </div>
-                <p class="hero__version">2026 version</p>
-            </div>
+
+
+<section class="surface" id="accueil" aria-labelledby="home-title">
+    <div class="surface__text">
+        <h1 class="surface__name" id="home-title" data-surfacing><span>Ambre</span> <span>Florette</span></h1>
+        <p class="surface__lead">Développeuse full stack, je fais du code utile et des interfaces vivantes.</p>
+        <div class="surface__actions">
+            <a class="pill" href="projets/">Découvrir mes projets</a>
+            <a class="pill pill--clear" href="contact/">Me contacter</a>
         </div>
     </div>
+    <figure class="lily">
+        <img src="assets/images/femme.jpeg" alt="Portrait d’Ambre Florette" width="1200" height="1600" fetchpriority="high" decoding="async">
+    </figure>
 </section>
+
 <main id="main-content" tabindex="-1">
-    <div class="marquee" aria-label="Technologies : HTML, CSS, JavaScript, Java, Python, SQL, Flask, C, React et JEE">
-        <p class="visually-hidden">HTML — CSS — JavaScript — Java — Python — SQL — Flask — C — React — JEE</p>
-        <div class="marquee__track" aria-hidden="true">
-            <span>HTML <i>—</i> CSS <i>—</i> JavaScript <i>—</i> Java <i>—</i> Python <i>—</i> SQL <i>—</i> Flask <i>—</i> C <i>—</i> React <i>—</i> JEE <i>—</i> PHP <i>—</i></span>
-            <span>HTML <i>—</i> CSS <i>—</i> JavaScript <i>—</i> Java <i>—</i> Python <i>—</i> SQL <i>—</i> Flask <i>—</i> C <i>—</i> React <i>—</i> JEE <i>—</i> PHP <i>—</i></span>
-        </div>
-    </div>
-    <section class="section about-preview" id="quisuisje" aria-labelledby="about-preview-title">
-        <div class="section__eyebrow"><span>01</span> Un peu de moi</div>
-        <div class="about-preview__layout">
-            <div class="about-preview__copy">
-                <h2 class="section__title" id="about-preview-title">Qui suis-je<span class="title-dot">?</span></h2>
-                <p class="about-preview__lead">Je transforme les idées en expériences numériques utiles, belles et bien pensées.</p>
-                <p>Étudiante ingénieure à CY Tech Pau et développeuse Full Stack, j’aime autant imaginer une interface claire que comprendre ce qui se passe derrière. Le Cloud et l’architecture logicielle nourrissent ma curiosité ; la création, elle, m’apprend la patience et le sens du détail.</p>
-                <a class="button about-preview__cta" href="qui-suis-je/">Découvrir mon parcours <span aria-hidden="true">↗</span></a>
+    <section class="depth depth--projects" id="projets" aria-labelledby="projects-title">
+        <div class="depth__inner">
+            <div class="depth__head">
+                <h2 id="projects-title">Mes projets</h2>
+                <p class="depth__intro">Du développement web aux expériences interactives : les trois derniers, encore tout frais.</p>
             </div>
-            <figure class="about-preview__portrait">
-                <img src="assets/images/femme.jpeg" alt="Portrait d’Ambre Florette" loading="lazy" decoding="async">
-                <figcaption>Ambre Florette <span>/</span> Cloud &amp; Full Stack</figcaption>
-            </figure>
+            <div class="drift" data-featured-projects aria-live="polite" aria-busy="true"><p class="data-message">Chargement des projets…</p></div>
+            <p class="depth__more"><a class="pill pill--clear" href="projets/">Voir tous les projets</a></p>
         </div>
     </section>
-    <div class="marquee marquee--light" aria-hidden="true"><div class="marquee__track"><span>HTML <i>—</i> CSS <i>—</i> JavaScript <i>—</i> Java <i>—</i> Python <i>—</i> SQL <i>—</i> Flask <i>—</i> C <i>—</i> React <i>—</i> PHP <i>—</i> JEE <i>—</i></span><span>HTML <i>—</i> CSS <i>—</i> JavaScript <i>—</i> Java <i>—</i> Python <i>—</i> SQL <i>—</i> Flask <i>—</i> C <i>—</i> React <i>—</i> PHP <i>—</i> JEE <i>—</i></span></div></div>
-    <section class="section experience experience--3d" id="experiences" aria-labelledby="experience-title">
-        <div class="section__eyebrow"><span>02</span> Parcours professionnel</div>
-        <div class="experience__heading">
-            <h2 class="section__title" id="experience-title">Des expériences<br>qui font avancer<span>.</span></h2>
-            <p>Du développement Full Stack et de l’IA à la sécurité terrain, avec une même attention aux besoins réels.</p>
-        </div>
-        <div class="experience__scroll-track" data-experience-track>
-            <div class="experience__pin" data-experience-carousel>
-                <div class="experience__topline" data-experience-chrome hidden>
-                    <p>Parcours professionnel <span>/ 2025—2026</span></p>
-                    <span class="experience__counter" data-experience-counter aria-live="polite">01 / 03</span>
-                </div>
-                <div class="experience__deck" data-experience-deck role="region" aria-label="Expériences professionnelles" aria-roledescription="carrousel" tabindex="0">
-                    <canvas class="experience-ring__canvas" data-experience-ring-canvas aria-hidden="true"></canvas>
-                    <p class="experience-ring__status" data-experience-ring-status role="status" aria-live="polite" hidden></p>
-                    <article class="experience-card" data-experience-card data-experience-key="notipro" role="group" aria-roledescription="diapositive" aria-label="1 sur 3 : NOTIPRO">
-                        <div class="experience-card__eyebrow"><span>01 / 03</span><span>Technopole Hélioparc · Pau</span></div>
-                        <h3>Développeuse<br>Full Stack &amp; IA</h3>
-                        <p class="experience-card__role">Stagiaire · UI/UX et vision par ordinateur</p>
-                        <p class="experience-card__period">Juin — Août 2026 · 3 mois</p>
-                        <div class="experience-card__projects">
-                            <section><h4>Plateforme web gamifiée</h4><p>Conception et développement d’une expérience d’entreprise avec mécaniques de gamification, design system et intégration UI/UX réactive.</p></section>
-                            <section><h4>IA &amp; feuilles de partie d’échecs</h4><p>Expérimentation de vision par ordinateur pour analyser et numériser des feuilles de partie manuscrites, avec une étape de validation humaine.</p></section>
-                        </div>
-                        <ul class="experience-card__tags" aria-label="Technologies et compétences"><li>Python</li><li>IA / Computer Vision</li><li>JavaScript</li><li>UI/UX Design</li><li>Gamification</li><li>Git</li></ul>
-                        <button class="experience-card__details" type="button" data-experience-detail>Voir les missions <span aria-hidden="true">↗</span></button>
-                    </article>
 
-                    <article class="experience-card" data-experience-card data-experience-key="dga" role="group" aria-roledescription="diapositive" aria-label="2 sur 3 : DGA E.M">
-                        <div class="experience-card__eyebrow"><span>02 / 03</span><span>Saint-Médard-en-Jalles</span></div>
-                        <h3>Sécurité<br>&amp; audit terrain</h3>
-                        <p class="experience-card__role">Vacataire · DGA E.M, Ministère des Armées</p>
-                        <p class="experience-card__period">Juillet 2025</p>
-                        <ul class="experience-card__highlights">
+    <section class="depth depth--current" id="experiences" aria-labelledby="experience-title">
+        <div class="depth__inner current">
+            <div class="depth__head current__head">
+                <h2 id="experience-title">Des expériences qui font avancer</h2>
+                <p class="depth__intro">Du développement full stack et de l’IA à la sécurité terrain, avec une même attention aux besoins réels.</p>
+            </div>
+            <ol class="current__line">
+                <li class="station">
+                    <p class="station__when">Juin à août 2026, 3 mois</p>
+                    <h3 class="station__title">Développeuse full stack et IA</h3>
+                    <p class="station__where">NOTIPRO, Technopole Hélioparc, Pau</p>
+                    <p class="station__role">Stagiaire en UI/UX et vision par ordinateur</p>
+                    <details class="station__missions">
+                        <summary>Voir les missions</summary>
+                        <div class="station__detail">
+                            <h4>Plateforme web gamifiée</h4>
+                            <p>Conception et développement d’une expérience d’entreprise avec mécaniques de gamification, design system et intégration UI/UX réactive.</p>
+                            <h4>IA et feuilles de partie d’échecs</h4>
+                            <p>Expérimentation de vision par ordinateur pour analyser et numériser des feuilles de partie manuscrites, avec une étape de validation humaine.</p>
+                        </div>
+                    </details>
+                    <ul class="bubbles" aria-label="Technologies et compétences"><li>Python</li><li>IA / Computer Vision</li><li>JavaScript</li><li>UI/UX Design</li><li>Gamification</li><li>Git</li></ul>
+                </li>
+                <li class="station">
+                    <p class="station__when">Juillet 2025</p>
+                    <h3 class="station__title">Sécurité et audit terrain</h3>
+                    <p class="station__where">DGA E.M, Ministère des Armées, Saint-Médard-en-Jalles</p>
+                    <p class="station__role">Vacataire</p>
+                    <details class="station__missions">
+                        <summary>Voir les missions</summary>
+                        <ul class="station__detail">
                             <li>Recensement et cartographie des bâtiments et locaux sécurisés.</li>
                             <li>Audit physique des installations, pose de scellés et contrôle des accès.</li>
                             <li>Identification des centrales d’alarme et retrait de signalétiques non homologuées.</li>
                             <li>Application stricte des protocoles de confidentialité et de sécurité défense.</li>
                         </ul>
-                        <ul class="experience-card__tags" aria-label="Compétences"><li>Audit de sécurité</li><li>Rigueur protocolaire</li><li>Gestion d’inventaire</li><li>Autonomie</li></ul>
-                        <button class="experience-card__details" type="button" data-experience-detail>Voir les missions <span aria-hidden="true">↗</span></button>
-                    </article>
-
-                    <article class="experience-card" data-experience-card data-experience-key="salon" role="group" aria-roledescription="diapositive" aria-label="3 sur 3 : Salon de coiffure">
-                        <div class="experience-card__eyebrow"><span>03 / 03</span><span>68 rue Carnot · Pau</span></div>
-                        <h3>Développeuse Web<br>&amp; Brand Designer</h3>
-                        <p class="experience-card__role">Freelance · Client indépendant</p>
-                        <p class="experience-card__period">Mai 2025</p>
-                        <ul class="experience-card__highlights">
+                    </details>
+                    <ul class="bubbles" aria-label="Compétences"><li>Audit de sécurité</li><li>Rigueur protocolaire</li><li>Gestion d’inventaire</li><li>Autonomie</li></ul>
+                </li>
+                <li class="station">
+                    <p class="station__when">Mai 2025</p>
+                    <h3 class="station__title">Développeuse web et brand designer</h3>
+                    <p class="station__where">Salon de coiffure, 68 rue Carnot, Pau</p>
+                    <p class="station__role">Freelance, client indépendant</p>
+                    <details class="station__missions">
+                        <summary>Voir les missions</summary>
+                        <ul class="station__detail">
                             <li>Refonte complète de l’interface web en HTML, CSS, JavaScript et PHP.</li>
                             <li>Création de la charte graphique, des logos et de contenus pour les réseaux sociaux.</li>
                             <li>Traduction des besoins d’un client non-technique en solutions digitales concrètes.</li>
                             <li>Gestion autonome du projet, du cadrage jusqu’au déploiement.</li>
                         </ul>
-                        <ul class="experience-card__tags" aria-label="Technologies et compétences"><li>PHP</li><li>HTML5 / CSS3</li><li>JavaScript</li><li>Figma</li><li>Branding</li><li>Gestion client</li></ul>
-                        <button class="experience-card__details" type="button" data-experience-detail>Voir les missions <span aria-hidden="true">↗</span></button>
-                    </article>
-                </div>
-                <div class="experience-ring__info" data-experience-ring-info hidden aria-live="polite" aria-atomic="true">
-                    <div>
-                        <p class="experience-ring__meta" data-experience-ring-meta></p>
-                        <h3 data-experience-ring-title></h3>
-                        <p class="experience-ring__summary" data-experience-ring-summary></p>
-                    </div>
-                    <button class="experience-ring__detail" type="button" data-experience-ring-detail>Voir les missions <span aria-hidden="true">↗</span></button>
-                </div>
-                <div class="experience__controls" data-experience-controls hidden>
-                    <div class="experience__progress" role="progressbar" aria-label="Progression des expériences" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span data-experience-progress></span></div>
-                    <button class="experience__control" type="button" data-experience-previous aria-label="Expérience précédente" disabled>←</button>
-                    <button class="experience__control" type="button" data-experience-next aria-label="Expérience suivante">→</button>
-                </div>
+                    </details>
+                    <ul class="bubbles" aria-label="Technologies et compétences"><li>PHP</li><li>HTML et CSS</li><li>JavaScript</li><li>Figma</li><li>Branding</li><li>Gestion client</li></ul>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="depth depth--deep" id="quisuisje" aria-labelledby="about-preview-title">
+        <div class="depth__inner about">
+            <figure class="about__portrait">
+                <img src="assets/images/femme.jpeg" alt="Ambre Florette, souriante" width="1200" height="1600" loading="lazy" decoding="async">
+            </figure>
+            <div class="about__copy">
+                <h2 id="about-preview-title">Qui suis-je ?</h2>
+                <p class="about__lead">Je transforme les idées en expériences numériques utiles, belles et bien pensées.</p>
+                <p>Étudiante ingénieure à CY Tech Pau et développeuse full stack, j’aime autant imaginer une interface claire que comprendre ce qui se passe derrière. Le Cloud et l’architecture logicielle nourrissent ma curiosité ; la création, elle, m’apprend la patience et le sens du détail.</p>
+                <ul class="bubbles bubbles--rising" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Java</li><li>Python</li><li>SQL</li><li>Flask</li><li>C</li><li>React</li><li>JEE</li><li>PHP</li></ul>
+                <a class="pill" href="qui-suis-je/">Découvrir mon parcours</a>
             </div>
         </div>
-        <dialog class="experience-dialog" data-experience-dialog aria-labelledby="experience-dialog-title">
-            <form method="dialog"><button class="experience-dialog__close" aria-label="Fermer le détail">×</button></form>
-            <div data-experience-dialog-content></div>
-        </dialog>
     </section>
-    <div class="marquee marquee--light" aria-hidden="true"><div class="marquee__track"><span>HTML <i>—</i> CSS <i>—</i> JavaScript <i>—</i> Java <i>—</i> Python <i>—</i> SQL <i>—</i> Flask <i>—</i> C <i>—</i> React <i>—</i> PHP <i>—</i> JEE <i>—</i></span><span>HTML <i>—</i> CSS <i>—</i> JavaScript <i>—</i> Java <i>—</i> Python <i>—</i> SQL <i>—</i> Flask <i>—</i> C <i>—</i> React <i>—</i> PHP <i>—</i> JEE <i>—</i></span></div></div>
-    <section class="section projects" id="projets" aria-labelledby="projects-title">
-        <div class="section__eyebrow"><span>03</span> Tous les projets</div>
-        <div class="section__heading-row"><h2 class="section__title" id="projects-title">Mes projets<span class="title-dot">.</span></h2><p class="section__intro">Du développement web aux expériences interactives, découvrez mes projets.</p></div>
-        <div class="projects__grid" data-featured-projects aria-live="polite" aria-busy="true"><p class="data-message">Chargement des projets…</p></div>
-        <p class="projects__all-link"><a class="text-link" href="projets/">Voir tous les projets <span aria-hidden="true">→</span></a></p>
+
+    <section class="depth depth--floor" id="contact" aria-labelledby="contact-title">
+        <div class="depth__inner floor">
+            <h2 class="floor__title" id="contact-title">Me contacter</h2>
+            <p class="floor__lead">Créer des ponts entre la rigueur de l’informatique et l’expérience utilisateur.</p>
+            <div class="floor__actions">
+                <a class="pill" href="contact/">Écrire un message</a>
+                <a class="floor__mail" href="mailto:ambre.florette@etu.cyu.fr">ambre.florette@etu.cyu.fr</a>
+            </div>
+        </div>
     </section>
 </main>
+
 <div data-site-footer></div>
+<button class="water-pause" type="button" data-pond-pause aria-pressed="false">Mettre l’étang en pause</button>
+
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",

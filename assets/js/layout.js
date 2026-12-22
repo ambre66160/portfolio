@@ -13,7 +13,7 @@ function initializeNavigation() {
 	const menuToggle = document.querySelector('.site-nav__toggle');
 	const siteMenu = document.querySelector('#site-menu');
 	const header = document.querySelector('.projects-header');
-	if (header && document.body.classList.contains('home-page')) header.classList.add('projects-header--home');
+	if (header && document.body.classList.contains('pond-page')) header.classList.add('projects-header--pond');
 	if (!menuToggle || !siteMenu) return;
 
 	const closeMenu = () => {

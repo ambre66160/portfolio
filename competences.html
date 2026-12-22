@@ -3,109 +3,77 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1e0b0b">
+    <meta name="theme-color" content="#bfeee6">
     <meta name="description" content="Les compétences techniques et humaines d’Ambre : langages, frameworks, outils et savoir-être.">
     <link rel="canonical" href="https://ambre66160.github.io/portfolio/competences/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ambre — Développeuse full stack">
-    <meta property="og:title" content="Compétences — Ambre, Dev &amp; Design">
+    <meta property="og:site_name" content="Ambre Florette, développeuse full stack">
+    <meta property="og:title" content="Compétences, Ambre Florette">
     <meta property="og:description" content="Les compétences techniques et humaines d’Ambre : langages, frameworks, outils et savoir-être.">
     <meta property="og:url" content="https://ambre66160.github.io/portfolio/competences/">
     <meta property="og:image" content="https://ambre66160.github.io/portfolio/assets/images/femme.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Compétences — Ambre, Dev &amp; Design</title>
+    <title>Compétences, Ambre Florette</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=chubbo@400,500,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="stylesheet" href="assets/css/competences.css">
-    <script type="module" src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="competences-page">
+
+<body class="competences-page pond-page">
 <a class="skip-link" href="#main-content">Passer au contenu</a>
+
+<div class="water" data-pond aria-hidden="true"><canvas class="water__light" data-pond-canvas></canvas><canvas class="water__life" data-pond-life></canvas></div>
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <filter id="surface-ripple" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="2" seed="7" result="swell"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="swell" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="watercolour-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="paper"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="paper" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+</svg>
+
 <div data-site-header></div>
-<main class="competences-main" id="main-content" tabindex="-1">
-    <section class="competences-intro" aria-labelledby="competences-title">
-        <p class="competences-intro__eyebrow"><span></span> Compétences</p>
-        <h1 id="competences-title">Des outils pour donner forme aux idées<span>.</span></h1>
-        <p class="competences-intro__text">Du code aux choix d’interface, un éventail de technologies et de savoir-être au service de projets utiles et soignés.</p>
+
+<main class="page" id="main-content" tabindex="-1">
+    <section class="page-head" aria-labelledby="competences-title">
+        <h1 id="competences-title" data-surfacing>Des outils pour donner forme aux idées</h1>
+        <p class="page-head__lead">Du code aux choix d’interface, un éventail de technologies et de savoir-être au service de projets utiles et soignés.</p>
     </section>
-    <!-- Les logos sont decoratifs ; les libelles visibles portent les noms accessibles. -->
-    <section class="skills-grid" aria-label="Compétences techniques et humaines">
-        <article class="skill-card">
-            <header class="skill-card__header">
-                <span class="skill-card__index" aria-hidden="true">01</span>
-                <div><p class="skill-card__eyebrow">Écrire</p><h2>Langages &amp; web</h2></div>
-            </header>
-            <ul class="skill-card__badges" aria-label="Langages et technologies web">
-                <li><i class="devicon devicon-html5-plain colored" aria-hidden="true"></i><span>HTML5</span></li>
-                <li><i class="devicon devicon-css3-plain colored" aria-hidden="true"></i><span>CSS3</span></li>
-                <li><i class="devicon devicon-typescript-plain colored" aria-hidden="true"></i><span>TypeScript</span></li>
-                <li><i class="devicon devicon-javascript-plain colored" aria-hidden="true"></i><span>JavaScript</span></li>
-                <li><i class="devicon devicon-python-plain colored" aria-hidden="true"></i><span>Python</span></li>
-                <li><i class="devicon devicon-php-plain colored" aria-hidden="true"></i><span>PHP</span></li>
-                <li><i class="devicon devicon-c-plain colored" aria-hidden="true"></i><span>C</span></li>
-                <li><i class="devicon devicon-cplusplus-plain colored" aria-hidden="true"></i><span>C++</span></li>
-            </ul>
+    <!-- Les logos sont décoratifs ; les libellés visibles portent les noms accessibles. -->
+    <section class="skill-pads" aria-label="Compétences techniques et humaines">
+        <article class="panel skill-pad">
+            <h2>Écrire : langages et web</h2>
+            <ul class="skill-pad__badges" aria-label="Langages et technologies web"><li><i class="devicon devicon-html5-plain colored" aria-hidden="true"></i><span>HTML5</span></li><li><i class="devicon devicon-css3-plain colored" aria-hidden="true"></i><span>CSS3</span></li><li><i class="devicon devicon-typescript-plain colored" aria-hidden="true"></i><span>TypeScript</span></li><li><i class="devicon devicon-javascript-plain colored" aria-hidden="true"></i><span>JavaScript</span></li><li><i class="devicon devicon-python-plain colored" aria-hidden="true"></i><span>Python</span></li><li><i class="devicon devicon-php-plain colored" aria-hidden="true"></i><span>PHP</span></li><li><i class="devicon devicon-c-plain colored" aria-hidden="true"></i><span>C</span></li><li><i class="devicon devicon-cplusplus-plain colored" aria-hidden="true"></i><span>C++</span></li></ul>
         </article>
-        <article class="skill-card">
-            <header class="skill-card__header">
-                <span class="skill-card__index" aria-hidden="true">02</span>
-                <div><p class="skill-card__eyebrow">Construire</p><h2>Frameworks &amp; librairies</h2></div>
-            </header>
-            <ul class="skill-card__badges" aria-label="Frameworks et librairies">
-                <li><i class="devicon devicon-react-original colored" aria-hidden="true"></i><span>React</span></li>
-                <li><i class="devicon devicon-nextjs-plain" aria-hidden="true"></i><span>Next.js</span></li>
-                <li><i class="devicon devicon-nestjs-plain colored" aria-hidden="true"></i><span>NestJS</span></li>
-                <li><i class="devicon devicon-nodejs-plain colored" aria-hidden="true"></i><span>Node.js</span></li>
-                <li><i class="devicon devicon-tailwindcss-original colored" aria-hidden="true"></i><span>Tailwind CSS</span></li>
-                <li><i class="devicon devicon-spring-original colored" aria-hidden="true"></i><span>Spring Boot</span></li>
-                <li><i class="devicon devicon-qt-plain colored" aria-hidden="true"></i><span>PySide / Qt</span></li>
-                <li><i class="devicon devicon-threejs-original" aria-hidden="true"></i><span>Three.js</span></li>
-            </ul>
+        <article class="panel skill-pad">
+            <h2>Construire : frameworks et librairies</h2>
+            <ul class="skill-pad__badges" aria-label="Frameworks et librairies"><li><i class="devicon devicon-react-original colored" aria-hidden="true"></i><span>React</span></li><li><i class="devicon devicon-nextjs-plain" aria-hidden="true"></i><span>Next.js</span></li><li><i class="devicon devicon-nestjs-plain colored" aria-hidden="true"></i><span>NestJS</span></li><li><i class="devicon devicon-nodejs-plain colored" aria-hidden="true"></i><span>Node.js</span></li><li><i class="devicon devicon-tailwindcss-original colored" aria-hidden="true"></i><span>Tailwind CSS</span></li><li><i class="devicon devicon-spring-original colored" aria-hidden="true"></i><span>Spring Boot</span></li><li><i class="devicon devicon-qt-plain colored" aria-hidden="true"></i><span>PySide / Qt</span></li><li><i class="devicon devicon-threejs-original" aria-hidden="true"></i><span>Three.js</span></li></ul>
         </article>
-        <article class="skill-card">
-            <header class="skill-card__header">
-                <span class="skill-card__index" aria-hidden="true">03</span>
-                <div><p class="skill-card__eyebrow">Structurer</p><h2>Données</h2></div>
-            </header>
-            <ul class="skill-card__badges" aria-label="Bases de données">
-                <li><i class="devicon devicon-postgresql-plain colored" aria-hidden="true"></i><span>PostgreSQL</span></li>
-                <li><span class="skill-card__text-mark" aria-hidden="true">SQL</span><span>SQL</span></li>
-            </ul>
+        <article class="panel skill-pad">
+            <h2>Structurer : données</h2>
+            <ul class="skill-pad__badges" aria-label="Bases de données"><li><i class="devicon devicon-postgresql-plain colored" aria-hidden="true"></i><span>PostgreSQL</span></li><li><span>SQL</span></li></ul>
         </article>
-        <article class="skill-card">
-            <header class="skill-card__header">
-                <span class="skill-card__index" aria-hidden="true">04</span>
-                <div><p class="skill-card__eyebrow">Déployer</p><h2>Outils &amp; DevOps</h2></div>
-            </header>
-            <ul class="skill-card__badges" aria-label="Outils et environnement de développement">
-                <li><i class="devicon devicon-git-plain colored" aria-hidden="true"></i><span>Git &amp; GitHub</span></li>
-                <li><i class="devicon devicon-docker-plain colored" aria-hidden="true"></i><span>Docker</span></li>
-                <li><i class="devicon devicon-linux-plain" aria-hidden="true"></i><span>Linux</span></li>
-                <li><i class="devicon devicon-bash-plain" aria-hidden="true"></i><span>Bash</span></li>
-                <li><i class="devicon devicon-figma-plain colored" aria-hidden="true"></i><span>Figma</span></li>
-            </ul>
+        <article class="panel skill-pad">
+            <h2>Déployer : outils et DevOps</h2>
+            <ul class="skill-pad__badges" aria-label="Outils et environnement de développement"><li><i class="devicon devicon-git-plain colored" aria-hidden="true"></i><span>Git et GitHub</span></li><li><i class="devicon devicon-docker-plain colored" aria-hidden="true"></i><span>Docker</span></li><li><i class="devicon devicon-linux-plain" aria-hidden="true"></i><span>Linux</span></li><li><i class="devicon devicon-bash-plain" aria-hidden="true"></i><span>Bash</span></li><li><i class="devicon devicon-figma-plain colored" aria-hidden="true"></i><span>Figma</span></li></ul>
         </article>
-        <article class="skill-card skill-card--soft">
-            <header class="skill-card__header">
-                <span class="skill-card__index" aria-hidden="true">05</span>
-                <div><p class="skill-card__eyebrow">Collaborer</p><h2>Savoir-être</h2></div>
-            </header>
-            <ul class="skill-card__badges" aria-label="Savoir-être">
-                <li><span>Communication</span></li>
-                <li><span>Adaptabilité</span></li>
-                <li><span>Autonomie</span></li>
-                <li><span>Réactivité</span></li>
-                <li><span>Créativité</span></li>
-                <li><span>Gestion du stress</span></li>
-                <li><span>Travail en équipe</span></li>
-            </ul>
+        <article class="panel skill-pad skill-pad--soft">
+            <h2>Collaborer : savoir-être</h2>
+            <ul class="skill-pad__badges" aria-label="Savoir-être"><li><span>Communication</span></li><li><span>Adaptabilité</span></li><li><span>Autonomie</span></li><li><span>Réactivité</span></li><li><span>Créativité</span></li><li><span>Gestion du stress</span></li><li><span>Travail en équipe</span></li></ul>
         </article>
     </section>
 </main>
+
 <div data-site-footer></div>
+<button class="water-pause" type="button" data-pond-pause aria-pressed="false">Mettre l’étang en pause</button>
 </body>
 </html>

@@ -3,133 +3,156 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1e0b0b">
+    <meta name="theme-color" content="#bfeee6">
     <meta name="description" content="Découvrez le parcours, les valeurs et les passions d’Ambre, développeuse full stack.">
     <link rel="canonical" href="https://ambre66160.github.io/portfolio/qui-suis-je/">
     <meta property="og:type" content="profile">
-    <meta property="og:site_name" content="Ambre — Développeuse full stack">
-    <meta property="og:title" content="Qui suis-je ? — Ambre, Dev &amp; Design">
+    <meta property="og:site_name" content="Ambre Florette, développeuse full stack">
+    <meta property="og:title" content="Qui suis-je, Ambre Florette">
     <meta property="og:description" content="Le parcours, les valeurs et les passions d’Ambre, développeuse full stack.">
     <meta property="og:url" content="https://ambre66160.github.io/portfolio/qui-suis-je/">
     <meta property="og:image" content="https://ambre66160.github.io/portfolio/assets/images/femme.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Qui suis-je ? — Ambre, Dev &amp; Design</title>
+    <title>Qui suis-je, Ambre Florette</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="stylesheet" href="assets/css/qui-suis-je.css">
-    <link rel="stylesheet" href="assets/css/about.css">
-    <script type="module" src="assets/js/main.js"></script>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=chubbo@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="about-page">
+
+<body class="about-page pond-page">
 <a class="skip-link" href="#main-content">Passer au contenu</a>
+
+<div class="water" data-pond aria-hidden="true"><canvas class="water__light" data-pond-canvas></canvas><canvas class="water__life" data-pond-life></canvas></div>
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <filter id="surface-ripple" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="2" seed="7" result="swell"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="swell" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="watercolour-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="paper"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="paper" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+</svg>
+
 <div data-site-header></div>
-<main class="about-main about" id="main-content" tabindex="-1">
-    <section aria-labelledby="about-title">
-        <div class="section__eyebrow"><span>01</span> Qui suis-je ?</div>
-        <div class="about-grid">
-            <article class="about-card about-profile">
-                <div class="about-profile__content">
-                    <p class="about-profile__name">Ambre Florette <span>/ Pau, France</span></p>
-                    <h1 class="about-profile__title" id="about-title">Le développement avec <br>le sens du détail<span>.</span></h1>
-                    <p class="about-profile__lead">Étudiante ingénieure en informatique à CY Tech Pau, en M1 Génie des Systèmes Informatiques, spécialité Ingénierie Cloud Computing.</p>
-                    <p class="about-profile__copy">Développeuse Full Stack, j’aime relier conception logicielle, web et interfaces soignées. Je suis curieuse des problèmes complexes, autonome dans l’exploration et motivée par une innovation qui sert vraiment ses utilisateurs.</p>
 
-                    <ul class="about-statuses" aria-label="Disponibilités et mobilité">
-                        <li><span class="about-statuses__icon" aria-hidden="true">✈</span><span><strong>Mobilité académique à Bangkok</strong><small>Kasetsart University · janvier–juin 2027</small></span></li>
-                        <li><span class="about-statuses__icon" aria-hidden="true">●</span><span><strong>Stage M2 / alternance recherchés</strong><small>Ingénierie Cloud &amp; architecture logicielle · 2027–2028</small></span></li>
-                        
-                    </ul>
-                    <div class="about-profile__actions">
-                        <a class="button" href="projets/">Voir mes projets <span aria-hidden="true">→</span></a>
-                        <a class="text-link" href="contact/">Échanger sur une opportunité <span aria-hidden="true">↗</span></a>
-                    </div>
-                </div>
-                <figure class="about-profile__portrait">
-                    <img src="assets/images/femme.jpeg" alt="Portrait d’Ambre Florette" loading="lazy" decoding="async">
-                    <figcaption>Ingénierie <span>×</span> Créativité</figcaption>
-                </figure>
-            </article>
+<main class="page" id="main-content" tabindex="-1">
+    <section class="bio" aria-labelledby="about-title">
+        <div class="bio__text">
+            <h1 id="about-title" data-surfacing>Le développement avec le sens du détail</h1>
+            <p class="page-head__lead">Étudiante ingénieure en informatique à CY Tech Pau, en M1 Génie des Systèmes Informatiques, spécialité Ingénierie Cloud Computing.</p>
+            <p class="bio__copy">Développeuse Full Stack, j’aime relier conception logicielle, web et interfaces soignées. Je suis curieuse des problèmes complexes, autonome dans l’exploration et motivée par une innovation qui sert vraiment ses utilisateurs.</p>
+            <ul class="bio__status" aria-label="Disponibilités et mobilité">
+                <li><strong>Mobilité académique à Bangkok</strong><span>Kasetsart University, de janvier à juin 2027</span></li>
+                <li><strong>Stage M2 ou alternance recherchés</strong><span>Ingénierie Cloud et architecture logicielle, 2027 à 2028</span></li>
+            </ul>
+            <div class="bio__actions">
+                <a class="pill" href="projets/">Voir mes projets</a>
+                <a class="pill pill--clear" href="contact/">Échanger sur une opportunité</a>
+            </div>
+        </div>
+        <figure class="lily bio__portrait">
+            <img src="assets/images/femme.jpeg" alt="Portrait d’Ambre Florette" width="1200" height="1600" fetchpriority="high" decoding="async">
+        </figure>
+    </section>
 
-            <aside class="about-card about-education" aria-labelledby="about-education-title">
-                <div class="about-card__topline"><span>En ce moment</span><span class="about-card__index">01 / 04</span></div>
-                <p class="about-education__mark" aria-hidden="true">CY</p>
-                <h2 id="about-education-title">En formation</h2>
-                <p>À CY Tech Pau, je consolide mes bases en ingénierie informatique et me spécialise dans le cloud computing.</p>
-                <div class="about-education__degree"><strong>M1 · GSI</strong><span>Ingénierie Cloud Computing</span></div>
-                <a class="about-card__arrow" href="#about-timeline-title" aria-label="Voir le parcours professionnel">↘</a>
-            </aside>
+    <section class="band" aria-labelledby="about-timeline-title">
+        <div class="current">
+            <div class="depth__head current__head">
+                <h2 id="about-timeline-title">Apprendre en faisant</h2>
+                <p class="depth__intro">Expériences et parcours, de 2025 à 2026.</p>
+            </div>
+            <ol class="current__line">
+                <li class="station">
+                    <p class="station__when"><time datetime="2026-06">Juin à août 2026</time></p>
+                    <h3 class="station__title">Stage Full Stack et IA</h3>
+                    <p class="station__where">NOTIPRO, Technopole Hélioparc, Pau</p>
+                    <p>Site gamifié pour une application d’entreprise ; expérimentation IA et vision par ordinateur pour lire des feuilles de partie d’échecs avec validation humaine ; conception UI/UX complète.</p>
+                    <ul class="bubbles" aria-label="Compétences"><li>Full Stack</li><li>IA et vision</li><li>UI/UX</li></ul>
+                </li>
+                <li class="station">
+                    <p class="station__when"><time datetime="2025-07">Juillet 2025</time></p>
+                    <h3 class="station__title">Vacataire sécurité</h3>
+                    <p class="station__where">DGA E.M, Saint-Médard-en-Jalles</p>
+                    <p>Recensement des bâtiments sécurisés et audit physique des accès, alarmes et scellés.</p>
+                    <ul class="bubbles" aria-label="Compétences"><li>Rigueur</li><li>Audit terrain</li><li>Sécurité</li></ul>
+                </li>
+                <li class="station">
+                    <p class="station__when"><time datetime="2025-06">Juin 2025</time></p>
+                    <h3 class="station__title">Projet Web RH</h3>
+                    <p class="station__where">ALB</p>
+                    <p>Application RH en PHP, HTML, CSS et JavaScript, cadrée avec le client et développée en équipe avec Git/GitHub.</p>
+                    <ul class="bubbles" aria-label="Compétences"><li>PHP</li><li>GitHub</li><li>Besoin client</li></ul>
+                </li>
+                <li class="station">
+                    <p class="station__when"><time datetime="2025-05">Mai 2025</time></p>
+                    <h3 class="station__title">Web et identité de marque</h3>
+                    <p class="station__where">Salon de coiffure, Pau</p>
+                    <p>Refonte du site en HTML/CSS/JS/PHP, création de la charte et des logos, et accompagnement des réseaux sociaux.</p>
+                    <ul class="bubbles" aria-label="Compétences"><li>Freelance</li><li>Brand design</li><li>Écoute client</li></ul>
+                </li>
+            </ol>
+        </div>
+    </section>
 
-            <section class="about-card about-timeline" aria-labelledby="about-timeline-title">
-                <div class="about-card__topline"><span>Expériences &amp; parcours</span><span class="about-card__index">2025 — 2026</span></div>
-                <h2 id="about-timeline-title">Apprendre en faisant<span>.</span></h2>
-                <ol class="about-timeline__list about-stagger">
-                    <li class="about-timeline__item">
-                        <time datetime="2026-06">06—08 / 2026</time>
-                        <div><h3>Stage Full Stack &amp; IA · NOTIPRO</h3><p>À la Technopole Hélioparc, Pau. Site gamifié pour une application d’entreprise ; expérimentation IA et vision par ordinateur pour lire des feuilles de partie d’échecs avec validation humaine ; conception UI/UX complète.</p><ul class="about-tags"><li>Full Stack</li><li>IA &amp; vision</li><li>UI/UX</li></ul></div>
-                    </li>
-                    <li class="about-timeline__item">
-                        <time datetime="2025-07">07 / 2025</time>
-                        <div><h3>Vacataire sécurité · DGA E.M</h3><p>Saint-Médard-en-Jalles. Recensement des bâtiments sécurisés et audit physique des accès, alarmes et scellés.</p><ul class="about-tags"><li>Rigueur</li><li>Audit terrain</li><li>Sécurité</li></ul></div>
-                    </li>
-                    <li class="about-timeline__item">
-                        <time datetime="2025-06">06 / 2025</time>
-                        <div><h3>Projet Web RH · ALB</h3><p>Application RH en PHP, HTML, CSS et JavaScript, cadrée avec le client et développée en équipe avec Git/GitHub.</p><ul class="about-tags"><li>PHP</li><li>GitHub</li><li>Besoin client</li></ul></div>
-                    </li>
-                    <li class="about-timeline__item">
-                        <time datetime="2025-05">05 / 2025</time>
-                        <div><h3>Web &amp; identité de marque · Salon de coiffure</h3><p>Pau. Refonte du site en HTML/CSS/JS/PHP, création de la charte et des logos, et accompagnement des réseaux sociaux.</p><ul class="about-tags"><li>Freelance</li><li>Brand design</li><li>Écoute client</li></ul></div>
-                    </li>
-                </ol>
-            </section>
+    <section class="band bento" aria-label="Formation, histoire et langues">
+        <article class="panel bento__story">
+            <h2>Mon histoire</h2>
+            <p>J’ai commencé à mettre un pied dans l’informatique un peu par hasard, en classe de 6ᵉ.</p>
+            <p>À l’époque, tout a démarré avec la découverte de la création de sites web. Assembler ses premières lignes de code, voir une page prendre forme à l’écran et pouvoir personnaliser chaque détail, c’était fascinant. Ce qui n’était au départ qu’un jeu d’enfant et un passe-temps curieux s’est très vite transformé en une véritable passion. C’est ce premier contact avec le code qui m’a donné le déclic et qui a posé les bases de tout mon parcours dans le monde du numérique.</p>
+        </article>
+        <section class="panel bento__school" aria-labelledby="about-education-title">
+            <h2 id="about-education-title">En formation</h2>
+            <p>À CY Tech Pau, je consolide mes bases en ingénierie informatique et me spécialise dans le cloud computing.</p>
+            <p class="bento__degree"><strong>M1 GSI</strong><span>Ingénierie Cloud Computing</span></p>
+        </section>
+        <section class="panel bento__languages" aria-labelledby="about-languages-title">
+            <h2 id="about-languages-title">Langues</h2>
+            <dl class="languages">
+                <div><dt>Français</dt><dd>Langue maternelle</dd></div>
+                <div><dt>Anglais</dt><dd>B1+, pratique professionnelle</dd></div>
+                <div><dt>Espagnol</dt><dd>B1</dd></div>
+            </dl>
+            <p class="bento__note">Prête à apprendre aussi en Thaïlande, à Kasetsart University.</p>
+        </section>
+    </section>
 
-            <article class="about-card about-cloud">
-                <div class="about-card__topline"><span>L'amour de l'informatique</span><span class="about-card__index">02 / 04</span></div>
-                <h2>Mon histoire<span>.</span></h2>
-                <p>J'ai commencé à mettre un pied dans l'informatique un peu par hasard, en classe de 6ᵉ.
-                    <br>
-                    À l'époque, tout a démarré avec la découverte de la création de sites web. Assembler ses premières lignes de code, voir une page prendre forme à l'écran et pouvoir personnaliser chaque détail, c'était fascinant. Ce qui n'était au départ qu'un jeu d'enfant et un passe-temps curieux s'est très vite transformé en une véritable passion. C'est ce premier contact avec le code qui m'a donné le déclic et qui a posé les bases de tout mon parcours dans le monde du numérique.</p>
-                
-            </article>
+    <section class="band" aria-labelledby="about-skills-title">
+        <div class="depth__head">
+            <h2 id="about-skills-title">Des qualités en action</h2>
+            <p class="depth__intro">Ma façon de travailler.</p>
+        </div>
+        <ul class="leaf-grid">
+            <li class="leaf"><strong>Autonomie</strong><span>Explorer, cadrer et faire avancer.</span></li>
+            <li class="leaf"><strong>Esprit d’équipe</strong><span>Partager l’information et construire ensemble.</span></li>
+            <li class="leaf"><strong>Créativité</strong><span>Relier idées, usages et solutions concrètes.</span></li>
+            <li class="leaf"><strong>Résolution de problèmes</strong><span>Garder le cap, même sous pression.</span></li>
+            <li class="leaf"><strong>Écoute et communication</strong><span>Rendre les choix techniques compréhensibles.</span></li>
+            <li class="leaf"><strong>Adaptabilité</strong><span>Réagir vite sans perdre en rigueur.</span></li>
+        </ul>
+    </section>
 
-            <section class="about-card about-soft-skills" aria-labelledby="about-skills-title">
-                <div class="about-card__topline"><span>Ma façon de travailler</span><span class="about-card__index">03 / 04</span></div>
-                <h2 id="about-skills-title">Des qualités en action<span>.</span></h2>
-                <ul class="about-soft-grid about-stagger">
-                    <li><span aria-hidden="true">🎯</span><strong>Autonomie</strong><small>Explorer, cadrer et faire avancer.</small></li>
-                    <li><span aria-hidden="true">🤝</span><strong>Esprit d’équipe</strong><small>Partager l’information et construire ensemble.</small></li>
-                    <li><span aria-hidden="true">💡</span><strong>Créativité</strong><small>Relier idées, usages et solutions concrètes.</small></li>
-                    <li><span aria-hidden="true">🧩</span><strong>Résolution de problèmes</strong><small>Garder le cap, même sous pression.</small></li>
-                    <li><span aria-hidden="true">🗣️</span><strong>Écoute &amp; communication</strong><small>Rendre les choix techniques compréhensibles.</small></li>
-                    <li><span aria-hidden="true">⚡</span><strong>Adaptabilité</strong><small>Réagir vite sans perdre en rigueur.</small></li>
-                </ul>
-            </section>
-
-            <section class="about-card about-languages" aria-labelledby="about-languages-title">
-                <div class="about-card__topline"><span>Échanges sans frontières</span><span class="about-card__index">04 / 04</span></div>
-                <h2 id="about-languages-title">Langues</h2>
-                <ul class="about-language-list">
-                    <li><span>Français</span><strong>Langue maternelle</strong></li>
-                    <li><span>Anglais</span><strong>B1+ · pratique professionnelle</strong></li>
-                    <li><span>Espagnol</span><strong>B1 </strong></li>
-                </ul>
-                <p class="about-languages__note">Prête à apprendre aussi en Thaïlande, à Kasetsart University.</p>
-            </section>
-
-            <section class="about-card about-beyond" aria-labelledby="about-beyond-title">
-                <div class="about-card__topline"><span>Beyond coding</span><span>Ce qui nourrit ma curiosité</span></div>
-                <h2 id="about-beyond-title">Une vie pleine de détails<span>.</span></h2>
-                <div class="about-beyond__grid about-stagger">
-                    <article><span aria-hidden="true">🚲</span><h3>Vélo &amp; endurance</h3><p>Le goût des longues distances : Pau–Biarritz à vélo, course à pied et fitness.</p></article>
-                    <article><span aria-hidden="true">🧶</span><h3>Crochet, tricot &amp; couture</h3><p>Construire maille par maille : patience, précision et plaisir du geste juste.</p></article>
-                    <article><span aria-hidden="true">🎮</span><h3>Jeux cosy &amp; organisation</h3><p>Sur Steam, Woodo et Hozy m’invitent à aménager, ranger et harmoniser des univers.</p></article>
-                    <article><span aria-hidden="true">🪴</span><h3>Chats &amp; terrariophilie</h3><p>Prendre soin de mon Gecko à crête et de son petit écosystème.</p></article>
-                </div>
-            </section>
+    <section class="band" aria-labelledby="about-beyond-title">
+        <div class="depth__head">
+            <h2 id="about-beyond-title">Une vie pleine de détails</h2>
+            <p class="depth__intro">Ce qui nourrit ma curiosité, en dehors du code.</p>
+        </div>
+        <div class="hobbies">
+            <article class="panel hobby"><h3>Vélo et endurance</h3><p>Le goût des longues distances : de Pau à Biarritz à vélo, course à pied et fitness.</p></article>
+            <article class="panel hobby"><h3>Crochet, tricot et couture</h3><p>Construire maille par maille : patience, précision et plaisir du geste juste.</p></article>
+            <article class="panel hobby"><h3>Jeux cosy et organisation</h3><p>Sur Steam, Woodo et Hozy m’invitent à aménager, ranger et harmoniser des univers.</p></article>
+            <article class="panel hobby"><h3>Chats et terrariophilie</h3><p>Prendre soin de mon Gecko à crête et de son petit écosystème.</p></article>
         </div>
     </section>
 </main>
+
 <div data-site-footer></div>
+<button class="water-pause" type="button" data-pond-pause aria-pressed="false">Mettre l’étang en pause</button>
 </body>
 </html>

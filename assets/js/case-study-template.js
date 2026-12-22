@@ -82,7 +82,7 @@ function projectActions(project) {
 function renderHero(project, actions, lightbox) {
 	const section = createElement('section', 'case-hero');
 	const copy = createElement('div', 'case-hero__copy');
-	const back = createElement('a', 'case-back', '← Tous les projets');
+	const back = createElement('a', 'case-back', 'Tous les projets');
 	back.href = 'projets/';
 	const heading = createElement('h1', 'case-hero__title', project.title);
 	const tagline = createElement('p', 'case-hero__tagline', project.subtitle || 'Une étude de cas, de l’idée aux choix techniques.');
@@ -94,8 +94,8 @@ function renderHero(project, actions, lightbox) {
 		link.href = url;
 		link.target = '_blank';
 		link.rel = 'noopener noreferrer';
-		link.append(createElement('span', 'case-action__icon', icon), document.createTextNode(label));
-		if (icon === '↗') link.setAttribute('aria-label', `${label} (ouvre un nouvel onglet)`);
+		link.append(document.createTextNode(label));
+		link.setAttribute('aria-label', `${label} (ouvre un nouvel onglet)`);
 		actionBar.append(link);
 	});
 	if (actions.length) copy.append(actionBar);
@@ -123,7 +123,7 @@ function renderHero(project, actions, lightbox) {
 		['Rôle', project.role],
 		['Durée / date', project.duration],
 		['Type de projet', project.type],
-		['Stack principale', (project.technologies || []).join(' · ')],
+		['Stack principale', (project.technologies || []).join(', ')],
 	].filter(([, value]) => typeof value === 'string' && value.trim());
 	if (metadata.length) {
 		const grid = createElement('dl', 'case-meta');
@@ -439,7 +439,7 @@ function renderNextProject(project, next) {
 	link.href = `projet-detail/?slug=${encodeURIComponent(next.slug)}`;
 	const title = createElement('h2', '', next.title);
 	title.id = 'case-next-title';
-	link.append(createElement('span', 'case-next-project__eyebrow', 'Projet suivant'), title, createElement('span', 'case-next-project__action', 'Découvrir le projet →'));
+	link.append(createElement('span', 'case-next-project__eyebrow', 'Projet suivant'), title, createElement('span', 'case-next-project__action', 'Découvrir le projet'));
 	const imageUrl = safeAssetUrl(next.image_hero || next.image_banner_webp || next.image_banner);
 	if (imageUrl) {
 		const image = createElement('img', 'case-next-project__image');

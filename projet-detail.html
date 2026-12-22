@@ -3,38 +3,56 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1e0b0b">
+    <meta name="theme-color" content="#bfeee6">
     <meta name="description" content="Étude de cas et détails des projets d’Ambre.">
     <link rel="canonical" href="https://ambre66160.github.io/portfolio/projet-detail/">
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Ambre — Développeuse full stack">
-    <meta property="og:title" content="Étude de cas — Ambre">
+    <meta property="og:site_name" content="Ambre Florette, développeuse full stack">
+    <meta property="og:title" content="Étude de cas, Ambre Florette">
     <meta property="og:description" content="Étude de cas et détails des projets d’Ambre.">
     <meta property="og:url" content="https://ambre66160.github.io/portfolio/projet-detail/">
     <meta property="og:image" content="https://ambre66160.github.io/portfolio/assets/images/femme.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Étude de cas — Ambre</title>
+    <title>Étude de cas, Ambre Florette</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="stylesheet" href="assets/css/etude-projet.css">
-    <link rel="stylesheet" href="assets/css/case-study-template.css">
-    <script type="module" src="assets/js/main.js"></script>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=chubbo@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <script type="module" src="assets/js/page.js"></script>
 </head>
-<body class="case-study">
+
+<body class="case-study pond-page">
 <a class="skip-link" href="#main-content">Passer au contenu</a>
+
+<div class="water" data-pond aria-hidden="true"><canvas class="water__light" data-pond-canvas></canvas><canvas class="water__life" data-pond-life></canvas></div>
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <filter id="surface-ripple" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="2" seed="7" result="swell"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="swell" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="watercolour-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="paper"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="paper" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+</svg>
+
 <div data-site-header></div>
-<main class="case-study__main" id="main-content" tabindex="-1" data-project-detail aria-busy="true">
+
+<main class="page case-study__main" id="main-content" tabindex="-1" data-project-detail aria-busy="true">
     <p class="case-study__container data-message" data-project-loading role="status">Chargement de l’étude de cas…</p>
-    <section class="case-study__container project-not-found" data-project-error aria-labelledby="project-error-title" hidden>
-        <p class="project-eyebrow">Erreur 404 <span>/</span> Fiche introuvable</p>
-        <h1 id="project-error-title">Ce projet est introuvable<span>.</span></h1>
-        <p data-error-message>Le lien est peut-être incomplet ou la fiche n'est plus disponible.</p>
-        <a class="button" href="projets/">Retour aux projets <span aria-hidden="true">→</span></a>
+    <section class="case-study__container project-not-found panel" data-project-error aria-labelledby="project-error-title" hidden>
+        <h1 id="project-error-title">Ce projet est introuvable</h1>
+        <p data-error-message>Le lien est peut-être incomplet ou la fiche n’est plus disponible.</p>
+        <a class="pill" href="projets/">Retour aux projets</a>
     </section>
     <div data-project-content hidden></div>
 </main>
+
 <div data-site-footer></div>
+<button class="water-pause" type="button" data-pond-pause aria-pressed="false">Mettre l’étang en pause</button>
 </body>
 </html>
