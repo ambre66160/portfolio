@@ -469,7 +469,8 @@ a.contact-detail:focus-visible,
 
 .case-hero__media { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-pad); box-shadow: var(--shadow-deep); }
 .case-hero__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.case-hero__media--mobile img { aspect-ratio: 9 / 16; max-height: 70svh; object-fit: contain; background: var(--color-paper-2); }
+.case-hero__media--mobile { justify-self: center; width: min(100%, 24rem); }
+.case-hero__media--mobile img { aspect-ratio: auto; max-height: 72svh; object-fit: contain; background: var(--color-paper-2); }
 
 .case-image-preview {
 	position: absolute;
@@ -581,7 +582,8 @@ a.contact-detail:focus-visible,
 }
 
 .case-shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
-.case-shot--mobile img { aspect-ratio: 9 / 16; max-height: 32rem; object-fit: contain; }
+.case-shot--mobile { width: fit-content; max-width: 100%; margin-inline: auto; }
+.case-shot--mobile img { width: auto; max-width: 100%; max-height: 30rem; aspect-ratio: auto; object-fit: contain; }
 .case-gallery-item__kind { color: var(--color-muted); font-size: var(--text-sm); }
 .case-gallery-item figcaption { color: var(--color-ink-2); font-size: var(--text-sm); }
 

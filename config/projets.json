@@ -5,15 +5,31 @@
     "subtitle": "Faire vivre le concept de l'application d'apprentissage par micro-notifications.",
     "role": "Développeuse Web - Stage",
     "duration": "29/06/2026 - 14/08/2026",
-    "technologies": ["React", "Vite"],
+    "technologies": [
+      "React",
+      "Vite"
+    ],
     "type": "Site Web Interactif",
     "image_hero": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Interface d'accueil du site interactif Noticours",
+    "image_hero_alt": "Ordinateur portable ouvert sur du code, photo d’illustration",
     "image_hero_device": "desktop",
     "image_banner": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=75",
-    "image_context": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=75",
+    "image_context": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=75",
     "gallery": [],
-    "metrics": [],
+    "metrics": [
+      {
+        "value": "7",
+        "label": "pages"
+      },
+      {
+        "value": "5",
+        "label": "étapes dans le parcours interactif"
+      },
+      {
+        "value": "9",
+        "label": "badges à débloquer"
+      }
+    ],
     "highlights": [
       "Parcours interactif en cinq étapes : flashcards, quiz, cartes, progression, classement.",
       "Système de gamification avec neuf badges à débloquer."
@@ -32,7 +48,24 @@
       }
     ],
     "code_snippet": "",
-    "next_project_slug": "poc-echecs"
+    "next_project_slug": "poc-echecs",
+    "hard_skills": [
+      {
+        "category": "Front-end",
+        "items": [
+          "React",
+          "Vite"
+        ]
+      },
+      {
+        "category": "Méthode",
+        "items": [
+          "Design system fourni",
+          "Architecture par fonctionnalité",
+          "Gamification"
+        ]
+      }
+    ]
   },
   {
     "slug": "poc-echecs",
@@ -40,18 +73,32 @@
     "subtitle": "Évaluer la faisabilité de la lecture de feuilles de partie manuscrites à l'aide de l'IA.",
     "role": "Développeuse Prototypage IA - Stage",
     "duration": "29/06/2026 - 14/08/2026",
-    "technologies": ["Modèles VLM", "OCR", "Claude Opus 5", "Qwen3-VL"],
+    "technologies": [
+      "Modèles VLM",
+      "OCR",
+      "Claude Opus 5",
+      "Qwen3-VL"
+    ],
     "type": "Preuve de Concept (POC) IA",
     "image_hero": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Interface de l'application de lecture de feuilles d'échecs",
+    "image_hero_alt": "Pièces d’échecs en bois sur un échiquier, photo d’illustration",
     "image_hero_device": "desktop",
     "image_banner": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=75",
     "image_context": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=75",
     "gallery": [],
     "metrics": [
-      "23 paramètres testés",
-      "82-85% de réussite avec le meilleur modèle",
-      "0% de réussite avec les OCR classiques"
+      {
+        "value": "23",
+        "label": "paramètres testés"
+      },
+      {
+        "value": "82 à 85 %",
+        "label": "de réussite avec le meilleur modèle"
+      },
+      {
+        "value": "0 %",
+        "label": "de réussite avec les OCR classiques"
+      }
     ],
     "highlights": [
       "Élaboration d'une chaîne de test complète : découpage, prétraitement, lecture et comparaison.",
@@ -71,76 +118,248 @@
       }
     ],
     "code_snippet": "",
-    "next_project_slug": "jeux-python"
+    "next_project_slug": "jeux-python",
+    "hard_skills": [
+      {
+        "category": "IA et vision",
+        "items": [
+          "Modèles VLM",
+          "OCR",
+          "Claude Opus 5",
+          "Qwen3-VL"
+        ]
+      },
+      {
+        "category": "Méthode",
+        "items": [
+          "Note de cadrage",
+          "Chaîne de test automatisée",
+          "Comparaison chiffrée"
+        ]
+      }
+    ]
   },
   {
     "slug": "jeux-python",
     "title": "Les jeux : Pixélisation & Casse-briques",
-    "subtitle": "Développement de jeux classiques et d'un jeu de devinette.",
+    "subtitle": "Des petits jeux en Python, dont un jeu où l’on devine une image à partir de quelques gros pixels.",
     "demo_url": "",
     "github_url": "https://github.com/ambre66160/petit-jeu",
     "role": "Développeuse",
     "duration": "2021-2022",
-    "technologies": ["Python"],
+    "technologies": [
+      "Python",
+      "Pillow (PIL)"
+    ],
     "type": "Jeux Vidéo",
     "image_hero": "assets/images/cassebrique.jpg",
     "image_hero_alt": "Illustrations rétro de jeux d'arcade et casse-briques",
     "image_hero_device": "desktop",
     "image_banner": "assets/images/cassebrique.jpg",
     "image_context": "assets/images/cassebrique.jpg",
-    "gallery": [],
-    "metrics": [],
-    "highlights": [
-      "Travail collaboratif en équipe sur la plateforme Capitale.",
-      "Reproduction des mécaniques du jeu Breakout de 1976."
+    "gallery": [
+      {
+        "src": "assets/images/pixelisation-4.webp",
+        "alt": "Image découpée en 4 × 4 zones de couleur unie",
+        "caption": "En 4 × 4 zones : seulement des aplats de couleur.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/pixelisation-8.webp",
+        "alt": "Image découpée en 8 × 8 zones, des bandes de couleur apparaissent",
+        "caption": "En 8 × 8 : des rangées de couleurs apparaissent.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/pixelisation-16.webp",
+        "alt": "Image découpée en 16 × 16 zones, une raquette se devine",
+        "caption": "En 16 × 16 : on devine une raquette et une balle.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/pixelisation-32.webp",
+        "alt": "Image découpée en 32 × 32 zones, un casse-briques est reconnaissable",
+        "caption": "En 32 × 32 : le casse-briques se reconnaît.",
+        "kind": "Capture",
+        "device": "desktop"
+      }
     ],
-    "context": "Création de deux projets ludiques : un jeu de pixélisation dont le but est de deviner une image avec un minimum de pixels, et un casse-briques inspiré de Pong.",
-    "challenge": "Gérer la logique de collision et de niveaux pour le casse-briques, et identifier les erreurs potentielles sur la plateforme Capitale.",
-    "solution": "Développement complet en Python pour structurer la logique des deux jeux.",
-    "approach": [],
+    "metrics": [
+      {
+        "value": "3",
+        "label": "fonctions pour pixéliser une image"
+      }
+    ],
+    "highlights": [
+      "Fonction de pixélisation : l’image est découpée en n × n zones, chaque zone prend la couleur moyenne de ses pixels.",
+      "Filtres d’image écrits à la main : garder seulement le vert, ou passer l’image en niveaux de gris.",
+      "Casse-briques reprenant les mécaniques de Breakout, le jeu de 1976.",
+      "Travail en équipe sur la plateforme Capytale."
+    ],
+    "context": "Deux projets en Python : un jeu de devinette où l’image se dévoile peu à peu en devenant moins pixélisée, et un casse-briques.",
+    "challenge": "Écrire la pixélisation sans fonction toute faite, en parcourant l’image pixel par pixel, et gérer les collisions et les niveaux du casse-briques.",
+    "solution": "Le problème est découpé en petites fonctions documentées : découper l’image, calculer la couleur moyenne de chaque zone, puis la colorier. Plus le nombre de zones augmente, plus l’image devient lisible.",
+    "approach": [
+      {
+        "title": "Découper l’image",
+        "description": "decoupe_image calcule les limites de chaque zone à partir de la taille de l’image et du nombre de sections."
+      },
+      {
+        "title": "Moyenne des couleurs",
+        "description": "composante_moyenne additionne le rouge, le vert et le bleu de tous les pixels d’une zone, puis divise par leur nombre."
+      },
+      {
+        "title": "Colorier la zone",
+        "description": "colorier_zone repeint chaque pixel de la zone avec cette couleur moyenne, sur une nouvelle image."
+      }
+    ],
     "code_snippet": "",
-    "next_project_slug": "ekoroji"
+    "next_project_slug": "ekoroji",
+    "gallery_title": "La pixélisation en quatre étapes",
+    "gallery_description": "Le vrai résultat des fonctions du dépôt, appliquées à l’image du casse-briques.",
+    "hard_skills": [
+      {
+        "category": "Python",
+        "items": [
+          "Python",
+          "Pillow (PIL)"
+        ]
+      },
+      {
+        "category": "Méthode",
+        "items": [
+          "Décomposition en fonctions",
+          "Traitement d’image",
+          "Documentation du code"
+        ]
+      }
+    ]
   },
   {
     "slug": "ekoroji",
-    "title": "EKOROJI",
-    "subtitle": "Application encourageant le recyclage et la réduction de l'empreinte carbone.",
-    "role": "Développeuse",
+    "title": "Ekoroji",
+    "subtitle": "Une application web pour savoir comment trier, recycler ou jeter chaque déchet.",
+    "role": "Développeuse web (équipe de 4)",
     "demo_url": "",
     "github_url": "https://github.com/Les-4-fantastiques/ekoroji",
     "duration": "2022-2023",
-    "technologies": ["CSS","HTML","Python","Flask","OpenAI","SQLALCHEMY"],
-    "type": "Application Mobile / Web",
-    "image_hero": "assets/images/Ekoroji_light.png",
-    "image_hero_alt": "Logo de l'application Ekoroji",
+    "technologies": [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "API OpenAI",
+      "HTML",
+      "CSS"
+    ],
+    "type": "Application web au format mobile",
+    "image_hero": "assets/images/Ekoroji_index_2.png",
+    "image_hero_alt": "Écran Explorer d’Ekoroji : recherche de déchets et liste des résultats",
     "image_hero_device": "mobile",
     "image_banner": "assets/images/Ekoroji_light.png",
-    "image_context": "assets/images/Ekoroji_index_2.png",
-    "gallery": ["assets/images/Ekoroji_index_2.png", "assets/images/Ekoroji_articles_2.png", "assets/images/Ekoroji_popular_2.png", "assets/images/Ekoroji_waste_new.png"],
+    "image_context": "assets/images/Ekoroji_articles_2.png",
+    "gallery": [
+      {
+        "src": "assets/images/Ekoroji_index_2.png",
+        "alt": "Écran Explorer : barre de recherche et liste de déchets",
+        "caption": "Explorer : chercher un déchet ou en ajouter un.",
+        "kind": "Capture",
+        "device": "mobile"
+      },
+      {
+        "src": "assets/images/Ekoroji_articles_2.png",
+        "alt": "Écran S’informer : liste d’articles sur le tri",
+        "caption": "S’informer : des articles pour mieux trier.",
+        "kind": "Capture",
+        "device": "mobile"
+      },
+      {
+        "src": "assets/images/Ekoroji_popular_2.png",
+        "alt": "Écran Communauté : déchets ajoutés par les utilisateurs",
+        "caption": "Communauté : les déchets ajoutés par les utilisateurs.",
+        "kind": "Capture",
+        "device": "mobile"
+      },
+      {
+        "src": "assets/images/Ekoroji_waste_new.png",
+        "alt": "Formulaire d’ajout d’un déchet",
+        "caption": "Ajouter : le formulaire pour enrichir la base.",
+        "kind": "Capture",
+        "device": "mobile"
+      }
+    ],
     "metrics": [],
     "highlights": [
-      "Fonctionnalité pour localiser les points de dépôt d'articles recyclables.",
-      "Suivi de progression écologique pour les utilisateurs.",
-      "Les utilisateurs peuvent rechercher des déchets spécifiques à l'aide d'un formulaire de recherche convivial et trouver des informations détaillées sur leur gestion, leur recyclage, leur réutilisation et leur élimination.",
-      "Ekoroji offre également aux utilisateurs la possibilité de contribuer à la base de données en ajoutant des informations sur les déchets.",
-      "Ils peuvent ajouter, modifier ou supprimer les déchets existants pour maintenir la base de données à jour et pertinente.",
-      "Ekoroji propose des fonctionnalités de filtrage des résultats de recherche pour permettre aux utilisateurs de trouver des informations spécifiques en fonction du nom, de la description, etc. L'application fournit également des informations utiles sur les différentes options de gestion des déchets, telles que le tri et le recyclage.",
-      "Elle fournit des informations fiables et précises sur les différents types de déchets, tout en permettant aux utilisateurs de contribuer à la base de données et de trouver des informations spécifiques selon leurs besoins. Ekoroji encourage les utilisateurs à adopter une approche responsable dans la gestion de leurs déchets et à contribuer à la protection de l'environnement."
+      "Recherche d’un déchet avec un formulaire, et filtres par nom ou par description.",
+      "Fiches sur la gestion, le recyclage, la réutilisation et l’élimination de chaque déchet, complétées par l’API OpenAI.",
+      "Ajout, modification et suppression des déchets et des articles par les utilisateurs.",
+      "Interface pensée pour un écran de téléphone en portrait (1080 × 2400)."
     ],
-    "context": "L'origine de ce projet découle du constat que de nombreuses personnes ne savent pas comment trier leurs déchets correctement, ce qui a un impact négatif sur l'environnement.",
-    "challenge": "Nous avons donc voulu créer une solution qui permettrait à chacun de devenir un écocitoyen responsable et de contribuer à la protection de notre planète. Ekoroji est une application web conçue pour simplifier la recherche et la gestion des déchets.",
-    "solution": "Elle est construite à l'aide du framework Flask et de l'API OpenAI afin de fournir des informations fiables sur différents types de déchets. Une vidéo de présentation est disponible sur PeerTube : https://peertube.lyceeconnecte.fr/w/tb2wkZo5HsmzzbVm4WcMRh",
-    "approach": [],
+    "context": "Beaucoup de personnes ne savent pas comment trier leurs déchets. Projet d’équipe au lycée en 2022-2023, Ekoroji veut aider chacun à mieux les gérer.",
+    "challenge": "Donner des informations fiables sur des déchets très variés, tout en laissant les utilisateurs enrichir la base eux-mêmes.",
+    "solution": "Une application Flask reliée à une base SQLAlchemy, qui interroge l’API OpenAI pour compléter les fiches. L’interface tient en trois onglets : explorer, s’informer et la communauté.",
+    "approach": [
+      {
+        "title": "Interface web",
+        "description": "Mon rôle : les pages HTML et CSS de l’application, au format portrait d’un téléphone."
+      },
+      {
+        "title": "Application Flask",
+        "description": "Routes Python qui affichent, ajoutent, modifient et suppriment les déchets et les articles."
+      },
+      {
+        "title": "Base de données",
+        "description": "Les déchets et les articles sont enregistrés avec SQLAlchemy."
+      },
+      {
+        "title": "API OpenAI",
+        "description": "Génération de textes sur les déchets, avec une clé d’API stockée chiffrée."
+      }
+    ],
     "code_snippet": "",
-    "next_project_slug": "parcheesi"
+    "next_project_slug": "parcheesi",
+    "links": [
+      {
+        "label": "Démo vidéo",
+        "url": "https://peertube.lyceeconnecte.fr/w/tb2wkZo5HsmzzbVm4WcMRh"
+      }
+    ],
+    "hard_skills": [
+      {
+        "category": "Interface",
+        "items": [
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "category": "Back-end et données",
+        "items": [
+          "Python",
+          "Flask",
+          "SQLAlchemy"
+        ]
+      },
+      {
+        "category": "IA",
+        "items": [
+          "API OpenAI"
+        ]
+      }
+    ]
   },
   {
     "slug": "parcheesi",
     "title": "Parcheesi",
     "subtitle": "Version numérique en terminal du jeu de société classique.",
-    "role": "Développeuse (Projet en équipe)",
+    "role": "Développeuse (équipe de 5)",
     "duration": "2023-2024",
-    "technologies": ["C", "GitLab"],
+    "technologies": [
+      "C",
+      "GitLab"
+    ],
     "type": "Jeu vidéo dans le terminal",
     "image_hero": "assets/images/parcheesi_hero.jpeg",
     "image_hero_alt": "Plateau de jeu Parcheesi",
@@ -148,7 +367,12 @@
     "image_banner": "assets/images/parcheesi_hero.jpeg",
     "image_context": "assets/images/parcheesi_hero.jpeg",
     "gallery": [],
-    "metrics": [],
+    "metrics": [
+      {
+        "value": "5",
+        "label": "étudiants dans l’équipe"
+      }
+    ],
     "highlights": [
       "Exécution complète du jeu sans interface graphique.",
       "Gestion de projet collaborative à 5 étudiants via GitLab."
@@ -158,7 +382,23 @@
     "solution": "Une implémentation robuste en C, structurée autour du travail d'équipe et du versioning.",
     "approach": [],
     "code_snippet": "",
-    "next_project_slug": "salon-coiffure"
+    "next_project_slug": "salon-coiffure",
+    "hard_skills": [
+      {
+        "category": "Programmation",
+        "items": [
+          "Langage C",
+          "Terminal"
+        ]
+      },
+      {
+        "category": "Travail en équipe",
+        "items": [
+          "GitLab",
+          "Gestion de versions"
+        ]
+      }
+    ]
   },
   {
     "slug": "salon-coiffure",
@@ -167,14 +407,44 @@
     "role": "Développeuse & Designer",
     "demo_url": "https://www.couleursdafrique.net/",
     "duration": "2025",
-    "technologies": ["WordPress","Figma","HTML","CSS","JavaScript","WhatsApp", "Réseaux Sociaux"],
+    "technologies": [
+      "WordPress",
+      "Figma",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WhatsApp",
+      "Réseaux Sociaux"
+    ],
     "type": "Site Web Vitrine & Identité Visuelle",
-    "image_hero": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Coiffeuse séchant les cheveux d'une cliente",
-    "image_hero_device": "desktop",
-    "image_banner": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=75",
-    "image_context": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=75",
-    "gallery": [],
+    "image_hero": "assets/images/salon-accueil-mobile.webp",
+    "image_hero_alt": "Accueil du site Couleurs d’Afrique sur téléphone, avec la façade du salon et le bouton de prise de rendez-vous",
+    "image_hero_device": "mobile",
+    "image_banner": "assets/images/salon-tarifs.webp",
+    "image_context": "assets/images/salon-modeles.webp",
+    "gallery": [
+      {
+        "src": "assets/images/salon-accueil-mobile.webp",
+        "alt": "Accueil du site sur téléphone",
+        "caption": "Sur téléphone : la présentation du salon et la prise de rendez-vous en avant.",
+        "kind": "Capture",
+        "device": "mobile"
+      },
+      {
+        "src": "assets/images/salon-tarifs.webp",
+        "alt": "Page des tarifs du salon",
+        "caption": "Les tarifs, rangés par prestation.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/salon-modeles.webp",
+        "alt": "Page des modèles de coiffure avec photos",
+        "caption": "Les modèles de coiffure, avec les photos des réalisations.",
+        "kind": "Capture",
+        "device": "desktop"
+      }
+    ],
     "metrics": [],
     "highlights": [
       "Création du logo en respectant la charte graphique.",
@@ -185,30 +455,93 @@
     "solution": "Mise en place d'un site présentant les services, les tarifs et un module de prise de rendez-vous en ligne.",
     "approach": [],
     "code_snippet": "",
-    "next_project_slug": "alb-rh"
+    "next_project_slug": "alb-rh",
+    "hard_skills": [
+      {
+        "category": "Site web",
+        "items": [
+          "WordPress",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "category": "Design",
+        "items": [
+          "Figma",
+          "Logo et charte graphique"
+        ]
+      },
+      {
+        "category": "Communication",
+        "items": [
+          "WhatsApp",
+          "Instagram",
+          "TikTok"
+        ]
+      }
+    ]
   },
   {
     "slug": "alb-rh",
     "title": "Application web ALB",
     "subtitle": "Moderniser et simplifier la gestion des ressources humaines de l'Amicale Laïque de Billère.",
-    "role": "Développeuse Web",
+    "role": "Développeuse web (équipe de 4)",
     "github_url": "https://github.com/ambre66160/Projet-web-ALB",
     "duration": "2025",
-    "technologies": [ "CSS", "PHP","Hack"],
+    "technologies": [
+      "PHP",
+      "CSS",
+      "Génération de PDF",
+      "Sessions sécurisées"
+    ],
     "type": "Application Web RH",
     "image_hero": "assets/images/alb_logo.png",
-    "image_hero_alt": "Interface de session administrateur ALB",
+    "image_hero_alt": "Logo de l’Amicale Laïque de Billère",
     "image_hero_device": "desktop",
     "image_banner": "assets/images/ALB1.png",
-    "image_context": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=75",
-    "gallery": ["assets/images/ALB1.png", "assets/images/ALB2.png", "assets/images/ALB3.png"],
-    "metrics": [],
+    "image_context": "assets/images/ALB2.png",
+    "gallery": [
+      {
+        "src": "assets/images/ALB1.png",
+        "alt": "Profil d’un salarié avec ses fiches de présence en PDF",
+        "caption": "Le profil d’un salarié, avec ses fiches de présence en PDF.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/ALB2.png",
+        "alt": "Profil d’un administrateur de niveau 1",
+        "caption": "Le profil d’un administrateur de niveau 1.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/ALB3.png",
+        "alt": "Espace administrateur avec la gestion des absences",
+        "caption": "L’espace administrateur, avec le suivi des absences.",
+        "kind": "Capture",
+        "device": "desktop"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "3",
+        "label": "niveaux d’accès"
+      },
+      {
+        "value": "22 à 60 ans",
+        "label": "l’âge des utilisateurs"
+      }
+    ],
     "highlights": [
-      "Développement éco-conçu pour limiter l'impact environnemental.",
-      "Génération automatique de fiches de présence PDF chaque 25 du mois.",
-      "Gestion des congés et absences simplifiée pour les salariés.",
-      "Sécurisation des données sensibles des employés.",
-      "Interface adaptée aux différents supports (desktop, mobile)."
+      "Salariés : demandes de congés, déclaration d’absences avec justificatif, modification du profil et consultation des fiches de paie.",
+      "Employeurs : création des comptes avec identifiants générés automatiquement et gestion des types de contrat (CDI, CDD, alternance, service civique).",
+      "Fiches de présence générées en PDF chaque 25 du mois à partir des absences enregistrées.",
+      "Rôles personnalisés et trois niveaux d’accès : salariés, gestionnaires intermédiaires et co-présidents.",
+      "Mots de passe chiffrés et sessions sécurisées.",
+      "Éco-conception : peu d’animations, pages simples, fichiers minifiés et CSS plutôt qu’images."
     ],
     "context": "L'Amicale Laïque de Billère souhaitait améliorer le suivi des fiches de paie, des congés, des absences et de la présence de ses salariés.",
     "challenge": "Créer une plateforme intuitive pour des utilisateurs âgés de 22 à 60 ans, avec un fort accent sur la sécurité des données et l'accessibilité multi-supports.",
@@ -216,15 +549,47 @@
     "approach": [
       {
         "title": "Gestion des rôles",
-        "description": "Hiérarchisation des accès : salariés, gestionnaires intermédiaires, et co-présidents."
+        "description": "Hiérarchie des accès entre salariés, gestionnaires intermédiaires et co-présidents."
       },
       {
-        "title": "Design épuré",
-        "description": "Interface ergonomique et durable pour assurer une prise en main rapide."
+        "title": "Automatisation",
+        "description": "Comptes créés avec des identifiants générés, fiches de présence en PDF produites chaque mois."
+      },
+      {
+        "title": "Éco-conception",
+        "description": "Choix tirés du guide « Éco-conception web : les 115 bonnes pratiques »."
+      },
+      {
+        "title": "Accessible partout",
+        "description": "Une interface simple, utilisable sur ordinateur, tablette et téléphone."
       }
     ],
     "code_snippet": "",
-    "next_project_slug": "bde-paukerface"
+    "next_project_slug": "bde-paukerface",
+    "hard_skills": [
+      {
+        "category": "Back-end",
+        "items": [
+          "PHP",
+          "Sessions",
+          "Génération de PDF"
+        ]
+      },
+      {
+        "category": "Interface",
+        "items": [
+          "CSS",
+          "Responsive"
+        ]
+      },
+      {
+        "category": "Méthode",
+        "items": [
+          "Éco-conception",
+          "Gestion des rôles"
+        ]
+      }
+    ]
   },
   {
     "slug": "bde-paukerface",
@@ -233,14 +598,38 @@
     "role": "Membre du pôle web",
     "demo_url": "https://paukerface.fr/",
     "duration": "2025",
-    "technologies": ["PHP"],
+    "technologies": [
+      "PHP"
+    ],
     "type": "Site Web & Administration",
-    "image_hero": "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Intérieur d'un casino avec machines à sous",
-    "image_hero_device": "mobile",
-    "image_banner": "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1200&q=75",
-    "image_context": "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1200&q=75",
-    "gallery": [],
+    "image_hero": "assets/images/paukerface-accueil.webp",
+    "image_hero_alt": "Accueil du site Paukerface : un casino en 3D et les boutons vers les événements et le jeu",
+    "image_hero_device": "desktop",
+    "image_banner": "assets/images/paukerface-accueil.webp",
+    "image_context": "assets/images/paukerface-sections.webp",
+    "gallery": [
+      {
+        "src": "assets/images/paukerface-accueil.webp",
+        "alt": "Accueil du site Paukerface sur ordinateur",
+        "caption": "L’accueil : l’univers casino de la liste, et l’accès au jeu.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/paukerface-sections.webp",
+        "alt": "Sections ambiance, communauté, événements et jeux",
+        "caption": "Les engagements de la liste et les événements à venir.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/paukerface-mobile.webp",
+        "alt": "Accueil du site sur téléphone",
+        "caption": "Sur téléphone, les mêmes accès en une colonne.",
+        "kind": "Capture",
+        "device": "mobile"
+      }
+    ],
     "metrics": [],
     "highlights": [
       "Thématique visuelle forte autour du poker et des jeux d'argent.",
@@ -252,64 +641,149 @@
     "solution": "Développement d'un site en PHP intégrant un espace de connexion administrateur et des pages dédiées à la présentation de l'équipe et du programme.",
     "approach": [],
     "code_snippet": "",
-    "next_project_slug": "flag-quizz"
+    "next_project_slug": "flag-quizz",
+    "hard_skills": [
+      {
+        "category": "Back-end",
+        "items": [
+          "PHP",
+          "Espace administrateur"
+        ]
+      },
+      {
+        "category": "Jeu",
+        "items": [
+          "Modèle de probabilités"
+        ]
+      }
+    ]
   },
   {
     "slug": "flag-quizz",
-    "title": "Flag Quizz",
-    "subtitle": "Application de quiz graphique sur les drapeaux de 195 États souverains.",
+    "title": "Flag Quiz",
+    "subtitle": "Un jeu de bureau en Python : trouver le plus de pays possible à partir de leur drapeau, en une minute.",
     "role": "Développeuse",
     "duration": "2026",
-    "technologies": ["Python", "PySide6", "Qt"],
+    "technologies": [
+      "Python",
+      "CustomTkinter",
+      "Pillow",
+      "JSON"
+    ],
     "type": "Application Desktop",
-    "image_hero": "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Interface de l'application Flag Quizz",
-    "image_hero_device": "desktop",
-    "image_banner": "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=75",
-    "image_context": "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=75",
-    "gallery": [],
+    "image_hero": "assets/images/flagquiz-question.webp",
+    "image_hero_alt": "Flag Quiz : le drapeau d’Haïti à deviner, le chrono, le score et la série en cours",
+    "image_hero_device": "mobile",
+    "image_banner": "assets/images/flagquiz-question.webp",
+    "image_context": "assets/images/flagquiz-erreur.webp",
+    "gallery": [
+      {
+        "src": "assets/images/flagquiz-question.webp",
+        "alt": "Un drapeau à deviner avec le chrono, le score et la série",
+        "caption": "Une question : le drapeau, le chrono, le score et la série.",
+        "kind": "Capture",
+        "device": "mobile"
+      },
+      {
+        "src": "assets/images/flagquiz-erreur.webp",
+        "alt": "Mauvaise réponse : le champ passe au rouge et la bonne réponse s’affiche",
+        "caption": "Une erreur : le champ passe au rouge et la bonne réponse s’affiche.",
+        "kind": "Capture",
+        "device": "mobile"
+      },
+      {
+        "src": "assets/images/flagquiz-fin.webp",
+        "alt": "Fin de partie avec le score final et la précision",
+        "caption": "Fin de partie : score final et précision, puis rejouer.",
+        "kind": "Capture",
+        "device": "mobile"
+      }
+    ],
     "metrics": [
-      "195 États souverains intégrés"
+      {
+        "value": "193",
+        "label": "pays dans le quiz"
+      },
+      {
+        "value": "60 s",
+        "label": "par partie"
+      }
     ],
     "highlights": [
-      "Interface graphique soignée développée avec PySide6.",
-      "Personnalisation visuelle dynamique avec palettes de couleurs au choix.",
-      "Gestion complète des assets visuels des drapeaux à travers le monde."
+      "Le nom du pays se tape au clavier : pas de choix multiple.",
+      "Réponse acceptée sans tenir compte des majuscules, des espaces en trop ni des accents, avec des alias comme « USA ».",
+      "Chrono de 60 secondes qui passe au rouge dans les 10 dernières, score et série de bonnes réponses.",
+      "Bouton « Je ne sais pas » qui affiche la bonne réponse, puis score final et précision en fin de partie."
     ],
-    "context": "Développement d'une application desktop en Python permettant de tester ses connaissances géographiques grâce à un quiz interactif sur les drapeaux du monde entier.",
-    "challenge": "Gérer efficacement le chargement des visuels pour 195 pays tout en offrant une interface utilisateur réactive et personnalisable.",
-    "solution": "Conception d'une architecture modulaire sous PySide6 intégrant un système de score et une gestion fluide des thèmes.",
+    "context": "Un projet personnel pour réviser les drapeaux du monde en jouant, avec une partie courte que l’on relance facilement.",
+    "challenge": "Accepter une réponse écrite librement, sans pénaliser une faute d’accent ou un nom raccourci, tout en restant juste.",
+    "solution": "Les réponses sont normalisées (minuscules, sans accents ni espaces en trop) puis comparées au nom officiel et à ses alias. Les données des pays et les drapeaux sont générés par des scripts, et l’interface est faite avec CustomTkinter.",
     "approach": [
       {
-        "title": "Design UI/UX",
-        "description": "Élaboration d'une interface claire et dynamique, personnalisable selon les préférences de l'utilisateur."
+        "title": "Données",
+        "description": "Un script télécharge les drapeaux, un autre génère countries.json avec les noms, les alias et les codes ISO."
+      },
+      {
+        "title": "Logique du jeu",
+        "description": "logic.py normalise la saisie, vérifie la réponse et tient le score."
+      },
+      {
+        "title": "Interface",
+        "description": "app.py affiche le drapeau, le chrono, le score et la série, avec une palette vert sauge."
       }
     ],
     "code_snippet": "",
-    "next_project_slug": "reading-lounge"
+    "next_project_slug": "reading-lounge",
+    "github_url": "https://github.com/ambre66160/flag_quizz",
+    "hard_skills": [
+      {
+        "category": "Python",
+        "items": [
+          "Python",
+          "CustomTkinter",
+          "Pillow"
+        ]
+      },
+      {
+        "category": "Données",
+        "items": [
+          "JSON",
+          "Scripts de génération",
+          "Normalisation de texte"
+        ]
+      }
+    ]
   },
   {
     "slug": "reading-lounge",
-    "title": "Reading Lounge — Cozy Reading Tracker",
+    "title": "Reading Lounge, suivi de lecture",
     "subtitle": "Application web de suivi de lecture, d'habitudes et d'ambiance sonore réconfortante.",
     "role": "Développeuse Front-End & Designer",
     "duration": "2026",
-    "technologies": ["HTML5", "CSS3", "JavaScript", "GSAP"],
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GSAP"
+    ],
     "type": "Application Web",
     "image_hero": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Interface du cocon littéraire Reading Lounge",
+    "image_hero_alt": "Pile de livres sur une table, photo d’illustration",
     "image_hero_device": "desktop",
     "image_banner": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=75",
     "image_context": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=75",
     "gallery": [],
     "metrics": [
-      "Suivi visuel des habitudes sur 31 jours",
-      "Lecteur d'ambiance sonore intégré"
+      {
+        "value": "31",
+        "label": "jours de suivi des habitudes"
+      }
     ],
     "highlights": [
       "Design System « Cozy & Girly » combinant effet glassmorphism et animations GSAP.",
       "Module « TBR Wheel » pour piocher aléatoirement la prochaine lecture dans sa PAL.",
-      "Lecteur audio interactif avec ambiances sonores (pluie cozy, feu de bois)."
+      "Lecteur audio interactif avec ambiances sonores (pluie cozy, feu de bois).",
+      "Lecteur d’ambiance sonore intégré."
     ],
     "context": "Création d'un espace web chaleureux destiné aux passionnés de lecture pour suivre leurs objectifs annuels, piloter leurs habitudes mensuelles et gérer leur pile à lire.",
     "challenge": "Créer un visuel d'inspiration glassmorphic épuré tout en assurant une interactivité complète (habitudes, générateur aléatoire, suivi de progression) en Vanilla JavaScript.",
@@ -325,28 +799,90 @@
       }
     ],
     "code_snippet": "",
-    "next_project_slug": "pass-gestion-stages"
+    "next_project_slug": "pass-gestion-stages",
+    "hard_skills": [
+      {
+        "category": "Front-end",
+        "items": [
+          "HTML5",
+          "CSS3",
+          "JavaScript"
+        ]
+      },
+      {
+        "category": "Animation et données",
+        "items": [
+          "GSAP",
+          "localStorage"
+        ]
+      }
+    ]
   },
   {
     "slug": "pass-gestion-stages",
-    "title": "PASS — Plateforme de suivi des stages",
+    "title": "PASS, plateforme de suivi des stages",
     "subtitle": "Centraliser la recherche, le suivi et l’archivage des stages pour les étudiants et leurs encadrants.",
-    "role": "Développeuse PHP & gestion de projet (équipe de 4)",
+    "role": "Gestion de projet et développement PHP (équipe de 4)",
     "demo_url": "",
     "github_url": "https://github.com/amiraTcne/Projet-dev-web",
     "duration": "2025-2026",
-    "technologies": ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "JSON", "Bootstrap 5", "Bootstrap Icons", "Alpine.js 3", "PHPMailer 7", "Figma"],
+    "technologies": [
+      "PHP",
+      "MySQL",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "JSON",
+      "Bootstrap 5",
+      "Bootstrap Icons",
+      "Alpine.js 3",
+      "PHPMailer 7",
+      "Figma"
+    ],
     "type": "Application Web",
-    "image_hero": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=75",
-    "image_hero_alt": "Équipe réunie autour d’une table de travail",
+    "image_hero": "assets/images/pass-offres-etudiant.webp",
+    "image_hero_alt": "Liste des offres de stage avec la recherche et les filtres par secteur",
     "image_hero_device": "desktop",
-    "image_banner": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=75",
-    "image_context": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=75",
-    "gallery": [],
+    "image_banner": "assets/images/pass-tableau-etudiant.webp",
+    "image_context": "assets/images/pass-offres-entreprise.webp",
+    "gallery": [
+      {
+        "src": "assets/images/pass-tableau-etudiant.webp",
+        "alt": "Tableau de bord étudiant avec ses raccourcis",
+        "caption": "L’espace étudiant : profil, offres, dossier, stage et candidatures.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/pass-offres-etudiant.webp",
+        "alt": "Recherche d’offres de stage filtrées par secteur",
+        "caption": "La recherche d’offres, filtrée par secteur.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/pass-offres-entreprise.webp",
+        "alt": "Espace entreprise : offres déposées et formulaire de publication",
+        "caption": "Côté entreprise : publier une offre et suivre celles déjà déposées.",
+        "kind": "Capture",
+        "device": "desktop"
+      },
+      {
+        "src": "assets/images/pass-tableau-tuteur.webp",
+        "alt": "Tableau de bord tuteur",
+        "caption": "Côté tuteur : documents, conventions et suivi des stages.",
+        "kind": "Capture",
+        "device": "desktop"
+      }
+    ],
     "metrics": [
       {
         "value": "6",
         "label": "espaces fonctionnels"
+      },
+      {
+        "value": "2",
+        "label": "étapes de connexion"
       }
     ],
     "highlights": [
@@ -355,7 +891,8 @@
       "Suivi de l’avancement des dossiers par les étudiants et validation des étapes par les tuteurs.",
       "Consultation des rapports et validation finale des stages par les jurys.",
       "Administration des utilisateurs, modération et suivi des journaux d’activité.",
-      "Archivage des informations pour assurer leur continuité entre les promotions."
+      "Archivage des informations pour assurer leur continuité entre les promotions.",
+      "Connexion en deux étapes : mot de passe, puis code à 4 chiffres envoyé par e-mail et valable 10 minutes."
     ],
     "context": "Développée en équipe dans le cadre du projet Dev Web ING1 à CY Tech en 2025-2026, PASS répond à la dispersion des recherches et propositions de stage. La plateforme centralise les offres, les dossiers et leur suivi afin de pérenniser les informations pour les promotions suivantes.",
     "challenge": "Le défi consiste à coordonner les parcours de six espaces fonctionnels — étudiant, entreprise, tuteur, jury, administration et portail commun — tout en assurant le suivi administratif et pédagogique d’un dossier de stage.",
@@ -379,7 +916,37 @@
       }
     ],
     "code_snippet": "",
-    "next_project_slug": "mobilityhub"
+    "next_project_slug": "mobilityhub",
+    "hard_skills": [
+      {
+        "category": "Back-end et données",
+        "items": [
+          "PHP",
+          "MySQL",
+          "JSON",
+          "PHPMailer 7"
+        ]
+      },
+      {
+        "category": "Interface",
+        "items": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Bootstrap 5",
+          "Alpine.js 3"
+        ]
+      },
+      {
+        "category": "Organisation",
+        "items": [
+          "Scrum",
+          "Diagramme de Gantt",
+          "GitHub",
+          "Figma"
+        ]
+      }
+    ]
   },
   {
     "slug": "mobilityhub",
@@ -478,9 +1045,35 @@
       }
     ],
     "hard_skills": [
-      { "category": "Back-end Java", "items": ["Java 17", "Spring Boot", "Spring MVC", "Spring Data JPA", "Hibernate", "Maven"] },
-      { "category": "Interface", "items": ["Thymeleaf", "Tailwind CSS", "JavaScript"] },
-      { "category": "Données et sécurité", "items": ["H2", "Spring Security", "JWT", "BCrypt", "API REST"] }
+      {
+        "category": "Back-end Java",
+        "items": [
+          "Java 17",
+          "Spring Boot",
+          "Spring MVC",
+          "Spring Data JPA",
+          "Hibernate",
+          "Maven"
+        ]
+      },
+      {
+        "category": "Interface",
+        "items": [
+          "Thymeleaf",
+          "Tailwind CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "category": "Données et sécurité",
+        "items": [
+          "H2",
+          "Spring Security",
+          "JWT",
+          "BCrypt",
+          "API REST"
+        ]
+      }
     ],
     "code_snippet": "",
     "next_project_slug": null
