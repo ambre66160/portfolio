@@ -4,3 +4,4 @@ import './projects.js';
 import './pond.js';
 import './pond-life.js';
 import './ripple-name.js';
+import './copy-email.js';
