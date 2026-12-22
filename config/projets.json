@@ -379,6 +379,110 @@
       }
     ],
     "code_snippet": "",
+    "next_project_slug": "mobilityhub"
+  },
+  {
+    "slug": "mobilityhub",
+    "title": "MobilityHub, carnet de voyage étudiant",
+    "subtitle": "Préparer un voyage, ses billets et son budget au même endroit, dans une application web Java.",
+    "role": "Développeuse full stack Java (équipe de 4)",
+    "demo_url": "",
+    "github_url": "https://github.com/SAIK64/MobilityHub",
+    "duration": "16/10/2026 - 02/12/2026",
+    "technologies": [
+      "Java 17",
+      "Spring Boot",
+      "Spring MVC",
+      "Thymeleaf",
+      "Spring Data JPA",
+      "Hibernate",
+      "H2",
+      "Spring Security",
+      "JWT",
+      "Tailwind CSS",
+      "Maven"
+    ],
+    "type": "Application Web Java (JEE)",
+    "image_hero": "assets/images/mobilityhub-budget.webp",
+    "image_hero_alt": "Page budget de SAIK Travel : budget défini, dépenses, reste et répartition par catégorie",
+    "image_hero_device": "desktop",
+    "image_banner": "assets/images/mobilityhub-dashboard.webp",
+    "image_context": "assets/images/mobilityhub-transports.webp",
+    "gallery": [
+      {
+        "src": "assets/images/mobilityhub-dashboard.webp",
+        "alt": "Tableau de bord avec le voyage sélectionné, ses pays, sa durée et le compte à rebours avant le départ",
+        "caption": "Le tableau de bord : le voyage en cours, ses pays et le compte à rebours.",
+        "kind": "Capture"
+      },
+      {
+        "src": "assets/images/mobilityhub-transports.webp",
+        "alt": "Liste des billets de train, d’avion et de bus du voyage",
+        "caption": "Les billets : train, avion, bus ou ferry, avec les détails propres à chaque vol.",
+        "kind": "Capture"
+      },
+      {
+        "src": "assets/images/mobilityhub-budget.webp",
+        "alt": "Budget du voyage avec la répartition des dépenses et les budgets par catégorie",
+        "caption": "Le budget : chaque billet payant devient une dépense, et les dépassements sont signalés.",
+        "kind": "Capture"
+      },
+      {
+        "src": "assets/images/mobilityhub-securite.webp",
+        "alt": "Page sécurité avec les numéros d’urgence et les conseils par destination",
+        "caption": "La page sécurité : numéros utiles et liens vers les conseils officiels.",
+        "kind": "Capture"
+      }
+    ],
+    "metrics": [
+      {
+        "value": "8",
+        "label": "entités JPA"
+      },
+      {
+        "value": "5",
+        "label": "modes de transport"
+      },
+      {
+        "value": "6",
+        "label": "pages dans l’application"
+      }
+    ],
+    "highlights": [
+      "Création, modification et recherche de voyages sur un ou plusieurs pays, par nom ou code ISO.",
+      "Billets d’avion, de train, de bus, de ferry et de VTC, avec contrôle des codes IATA, du PNR et des fuseaux horaires.",
+      "Dépense « Transport » créée automatiquement pour chaque billet payant, et mise à jour si son prix change.",
+      "Budgets par catégorie avec calcul du reste et alerte en cas de dépassement, export CSV des dépenses.",
+      "API REST avec jetons JWT, qui offre les mêmes fonctions que le site.",
+      "Comptes protégés : mots de passe hachés avec BCrypt, protection CSRF et blocage après plusieurs échecs de connexion."
+    ],
+    "context": "Projet du module JEE en ING2 à CY Tech, réalisé à quatre en 2026. SAIK Travel, son nom dans l’application, aide à préparer et suivre un voyage étudiant, des billets jusqu’aux dépenses.",
+    "challenge": "Réunir des voyages sur plusieurs pays, des billets de cinq modes de transport et un budget par catégorie, tout en garantissant que chaque compte ne voit que ses propres données, depuis le site comme depuis l’API.",
+    "solution": "Une application Spring Boot en couches : contrôleurs, services, repositories et entités JPA sur une base H2. Les pages Thymeleaf et l’API REST s’appuient sur les mêmes services, et Spring Security protège les sessions web comme les jetons JWT.",
+    "approach": [
+      {
+        "title": "Modèle de données",
+        "description": "Huit entités JPA reliées en 1-1, 1-N et N-N, comme les voyages et leurs pays, avec suppression en cascade."
+      },
+      {
+        "title": "Interface reliée au back-end",
+        "description": "Création des templates Thymeleaf et branchement des pages sur les services : voyages, billets, dépenses, budgets et profil."
+      },
+      {
+        "title": "Refonte MVC",
+        "description": "Découpage du service principal en services dédiés, données transmises aux vues par le modèle et formulaires en Post/Redirect/Get."
+      },
+      {
+        "title": "Sécurité et tests",
+        "description": "Sessions et CSRF pour le site, JWT pour l’API, puis des tests sur les parcours, les règles métier et les droits d’administration."
+      }
+    ],
+    "hard_skills": [
+      { "category": "Back-end Java", "items": ["Java 17", "Spring Boot", "Spring MVC", "Spring Data JPA", "Hibernate", "Maven"] },
+      { "category": "Interface", "items": ["Thymeleaf", "Tailwind CSS", "JavaScript"] },
+      { "category": "Données et sécurité", "items": ["H2", "Spring Security", "JWT", "BCrypt", "API REST"] }
+    ],
+    "code_snippet": "",
     "next_project_slug": null
   }
 ]

@@ -299,7 +299,7 @@ function normalizeGallery(project) {
 				src: safeAssetUrl(image?.src || image?.url),
 				alt: image?.alt || `Capture du projet ${project.title}`,
 				caption: image?.caption || image?.alt || '',
-				kind: image?.kind || 'screenshot',
+				kind: image?.kind && image.kind !== 'screenshot' ? image.kind : 'Capture',
 				device: ['mobile', 'tablet'].includes(image?.device) ? image.device : 'desktop',
 			};
 		}).filter((item) => item.src);
@@ -347,9 +347,7 @@ function galleryFigure(item, index, lightbox) {
 	const open = createElement('button', 'case-gallery-item__open');
 	open.type = 'button';
 	open.setAttribute('aria-label', `Agrandir l’image ${index + 1} : ${item.alt}`);
-	const frame = createElement('span', `case-device-frame case-device-frame--${item.device}`);
-	if (item.device === 'mobile') frame.append(createElement('span', 'case-device-frame__speaker'));
-	else if (item.device === 'desktop') frame.append(createElement('span', 'case-device-frame__toolbar', '●　●　●'));
+	const frame = createElement('span', `case-shot case-shot--${item.device}`);
 	const image = createElement('img');
 	image.src = item.src;
 	image.alt = item.alt;
