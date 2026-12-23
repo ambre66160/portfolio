@@ -4,6 +4,18 @@
             <span class="projects-brand__mark" aria-hidden="true">A</span>
             <span class="projects-brand__name">Ambre Florette</span>
         </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer en mode nuit" title="Mode nuit">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <mask id="theme-toggle-crescent">
+                    <rect width="24" height="24" fill="white"></rect>
+                    <circle class="theme-toggle__bite" cx="17" cy="7" r="7" fill="black"></circle>
+                </mask>
+                <circle class="theme-toggle__orb" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-toggle-crescent)"></circle>
+                <g class="theme-toggle__rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"></path>
+                </g>
+            </svg>
+        </button>
         <button class="site-nav__toggle projects-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Ouvrir le menu">
             <span></span><span></span>
         </button>

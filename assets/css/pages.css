@@ -330,6 +330,35 @@ a.contact-detail:focus-visible,
 .bento__degree strong { font: 700 var(--text-xl)/1 var(--font-display); }
 .bento__degree span { color: var(--color-lily-ink); font-weight: 600; }
 
+/* La certification, sous le diplôme : la même pastille, en lotus */
+.bento__cert {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-3xs);
+	margin-top: var(--space-sm);
+	padding: var(--space-md);
+	border-radius: var(--radius-inner);
+	background: color-mix(in oklab, var(--color-lotus) 45%, transparent);
+}
+.bento__cert p + p { margin-top: 0; }
+.bento__school .bento__cert-kind { color: var(--color-lotus-ink); font-size: var(--text-sm); font-weight: 600; }
+.bento__school .bento__cert-name { color: var(--color-ink); font: 700 var(--text-xl)/1.1 var(--font-display); }
+.bento__school .bento__cert-from { color: var(--color-ink-2); font-size: var(--text-sm); }
+.bento__cert-link {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	color: var(--color-ink);
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: var(--color-koi);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
+	border-radius: 4px;
+}
+.bento__cert-link:hover { color: var(--color-lotus-ink); }
+.bento__cert-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
 .languages { display: grid; gap: var(--space-xs); margin: 0; }
 .languages div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
 .languages dt { font-weight: 600; }

@@ -1,9 +1,11 @@
 import { motionPreference } from './motion-preference.js';
+import { isNight, onThemeChange } from './theme.js';
 
 // La vie de l'étang, dessinée sur un canevas fixe au-dessus de l'eau et sous le contenu.
 // Des koïs nagent dans l'écran, des nénuphars (certains fleuris, l'un avec une grenouille)
 // défilent avec la page, des pétales dérivent et une libellule passe de temps en temps.
 // Un clic sur l'eau jette quelques miettes : les koïs les plus proches viennent les manger.
+// La nuit, un voile de lune bleuit la scène et des lucioles s'allument au-dessus de l'eau.
 // Mouvement réduit : une scène immobile. Bouton pause : la scène se fige.
 
 const canvas = document.querySelector('[data-pond-life]');
@@ -35,9 +37,13 @@ function readColours() {
 		shade: get('--pond-koi-shade'), shadow: get('--pond-shadow'),
 		pad: get('--pond-pad'), padDeep: get('--pond-pad-deep'), padVein: get('--pond-pad-vein'),
 		lotus: get('--pond-lotus'), lotusDeep: get('--pond-lotus-deep'), lotusHeart: get('--pond-lotus-heart'),
-		frog: get('--pond-frog'), frogBelly: get('--pond-frog-belly'), blush: get('--pond-blush'),
+		frogSkin: get('--pond-frog-skin'), frogLight: get('--pond-frog-light'), frogDark: get('--pond-frog-dark'),
+		frogRidge: get('--pond-frog-ridge'), frogIris: get('--pond-frog-iris'),
 		petal: get('--pond-petal'), wing: get('--pond-wing'), dragonfly: get('--pond-dragonfly'),
 		ring: get('--pond-ring'), food: get('--pond-food'),
+		moonVeil: get('--pond-moon-veil'), firefly: get('--pond-firefly'),
+		leaf: get('--pond-leaf'), leafDeep: get('--pond-leaf-deep'), leafLight: get('--pond-leaf-light'),
+		leafUnder: get('--pond-leaf-under'), leafOld: get('--pond-leaf-old'),
 	};
 }
 
@@ -49,33 +55,36 @@ function readColours() {
 const spot = (t, side, along, across, colour) => ({ t, side, along, across, colour });
 const SPOT_COLOURS = ['red', 'orange', 'white', 'ink'];
 const DEEP = { orange: 'orangeDeep', red: 'redDeep', white: 'shade', ink: 'ink', gold: 'orangeDeep' };
+// Les variétés, vues de dessus. Les plaques s'arrêtent avant le bord du dos (across < 1) :
+// sur un vrai koï, le rouge couvre le dos et laisse le bas des flancs blanc.
 const PATTERNS = [
-	{ // Orenji ogon : orange franc, chaque écaille cernée
-		base: 'orange', fin: 'orange', tip: 'gold', net: 0.55, sheen: 0.3, spots: [],
+	{ // Orenji ogon : orange métallique uni, le filet des écailles brille
+		base: 'orange', fin: 'orange', tip: 'gold', metallic: true, sheen: 0.42, spots: [],
 	},
-	{ // Kohaku : blanc nacré, plaques rouges en touches d'écailles
-		base: 'white', fin: 'white', tip: 'shade', net: 0.2, sheen: 0.22,
-		spots: [spot(0.08, 0, 0.07, 1, 'red'), spot(0.36, 0.25, 0.14, 1, 'red'), spot(0.62, -0.3, 0.09, 0.85, 'red')],
+	{ // Kohaku : blanc, grandes plaques rouges aux bords nets
+		base: 'white', fin: 'white', tip: 'shade', sheen: 0.26,
+		spots: [spot(0.075, 0, 0.06, 0.78, 'red'), spot(0.34, 0.12, 0.13, 0.86, 'red'), spot(0.6, -0.14, 0.09, 0.76, 'red')],
 	},
-	{ // Papillon orange : longues nageoires qui passent de l'orange à l'or
-		base: 'orange', fin: 'orange', tip: 'gold', net: 0.5, sheen: 0.3, long: true, spots: [],
+	{ // Ogon papillon : longues nageoires qui passent de l'orange à l'or
+		base: 'orange', fin: 'orange', tip: 'gold', metallic: true, sheen: 0.38, long: true, spots: [],
 	},
-	{ // Taishō sanke : blanc, rouge et petites touches d'encre
-		base: 'white', fin: 'white', tip: 'shade', net: 0.2, sheen: 0.22, stripes: true,
-		spots: [spot(0.09, 0.1, 0.06, 0.9, 'red'), spot(0.42, -0.15, 0.13, 0.95, 'red'), spot(0.3, -0.62, 0.04, 0.42, 'ink'), spot(0.52, 0.58, 0.045, 0.45, 'ink'), spot(0.68, -0.35, 0.035, 0.38, 'ink')],
+	{ // Taishō sanke : blanc, rouge et touches d'encre (sumi), nageoires rayées
+		base: 'white', fin: 'white', tip: 'shade', sheen: 0.26, stripes: true,
+		spots: [spot(0.08, 0.05, 0.055, 0.76, 'red'), spot(0.41, -0.1, 0.14, 0.86, 'red'), spot(0.27, -0.55, 0.035, 0.4, 'ink'), spot(0.52, 0.5, 0.04, 0.42, 'ink'), spot(0.67, -0.3, 0.03, 0.34, 'ink')],
 	},
-	{ // Tête rouge sur corps nacré, comme au centre de la planche
-		base: 'white', fin: 'white', tip: 'shade', net: 0.22, sheen: 0.24,
-		spots: [spot(0.07, 0, 0.075, 1.2, 'red'), spot(0.5, 0.45, 0.05, 0.5, 'red')],
+	{ // Tanchō : un seul rond rouge sur la tête
+		base: 'white', fin: 'white', tip: 'shade', sheen: 0.28,
+		spots: [spot(0.07, 0, 0.042, 0.58, 'red')],
 	},
-	{ // Beni : orange marbré de rouge sur tout le dos
-		base: 'orange', fin: 'orange', tip: 'white', net: 0.45, sheen: 0.26,
-		spots: [spot(0.38, 0, 0.3, 1.25, 'red')],
+	{ // Beni : orange, le dos marbré de rouge
+		base: 'orange', fin: 'orange', tip: 'gold', sheen: 0.3,
+		spots: [spot(0.22, 0.12, 0.08, 0.7, 'red'), spot(0.38, -0.18, 0.09, 0.72, 'red'), spot(0.55, 0.14, 0.075, 0.62, 'red'), spot(0.68, -0.1, 0.05, 0.5, 'red')],
 	},
 ];
 
 // Points de départ répartis dans l'écran, pour que les koïs ne partent pas en grappe.
 const SLOTS = [[0.14, 0.25], [0.55, 0.2], [0.88, 0.35], [0.3, 0.82], [0.66, 0.78], [0.92, 0.85]];
+const SCALE_ROWS = 26;
 
 function createKoi(rand, index, width, height, scale) {
 	const len = lerp(125, 180, rand()) * scale;
@@ -87,20 +96,20 @@ function createKoi(rand, index, width, height, scale) {
 	const seg = len / (count - 1);
 	const pattern = PATTERNS[index % PATTERNS.length];
 
-	// Les écailles, en coordonnées du corps : rang i le long de l'épine, position c sur la largeur.
-	// Une écaille prend la couleur de la tache qui la couvre ; un bord irrégulier par tirage.
+	// Les écailles, en coordonnées du corps : t le long de l'épine, c sur la largeur (-1 à 1),
+	// en quinconce. Chacune note la couleur de la plaque qui la couvre, pour son liseré.
 	const cells = [];
-	for (let i = 2; i <= count - 4; i++) {
-		const offsets = i % 2 ? [-0.78, -0.39, 0, 0.39, 0.78] : [-0.58, -0.19, 0.19, 0.58];
-		const t = i / (count - 1);
+	for (let row = 0; row < SCALE_ROWS; row++) {
+		const t = lerp(0.19, 0.84, row / (SCALE_ROWS - 1));
+		const offsets = row % 2 ? [-0.84, -0.56, -0.28, 0, 0.28, 0.56, 0.84] : [-0.7, -0.42, -0.14, 0.14, 0.42, 0.7];
 		for (const c of offsets) {
 			let colour = -1;
 			for (const item of pattern.spots) {
 				const dt = (t - item.t) / item.along;
 				const ds = (c - item.side) / item.across;
-				if (dt * dt + ds * ds < lerp(0.6, 1.3, rand())) colour = SPOT_COLOURS.indexOf(item.colour);
+				if (dt * dt + ds * ds < 1) colour = SPOT_COLOURS.indexOf(item.colour);
 			}
-			cells.push(i, c, colour, lerp(0.6, 0.95, rand()));
+			cells.push(t, c, colour);
 		}
 	}
 
@@ -117,8 +126,8 @@ function createKoi(rand, index, width, height, scale) {
 		swim: rand() * TAU,
 		pattern,
 		cells: Float32Array.from(cells),
-		cellCount: cells.length / 4,
-		edges: pattern.spots.map(() => Array.from({ length: 18 }, () => lerp(0.8, 1.16, rand()))),
+		cellCount: cells.length / 3,
+		edges: pattern.spots.map(() => Array.from({ length: 18 }, () => lerp(0.93, 1.07, rand()))),
 		gradients: {},
 		shape: {
 			n: count,
@@ -133,12 +142,13 @@ function createKoi(rand, index, width, height, scale) {
 	};
 }
 
-// Silhouette vue de dessus : museau arrondi, épaules larges, longue taille fine jusqu'à la queue.
+// Silhouette vue de dessus : museau arrondi et franc, épaules pleines au tiers avant,
+// puis un fuseau régulier jusqu'au pédoncule de la queue.
 function bodyWidth(t, max) {
-	if (t < 0.12) return max * lerp(0.6, 0.9, smooth(t / 0.12));
-	if (t < 0.32) return max * lerp(0.9, 1, smooth((t - 0.12) / 0.2));
-	if (t < 0.88) return max * lerp(1, 0.2, smooth((t - 0.32) / 0.56));
-	return max * lerp(0.2, 0.17, (t - 0.88) / 0.12);
+	if (t < 0.1) return max * lerp(0.64, 0.9, smooth(t / 0.1));
+	if (t < 0.3) return max * lerp(0.9, 1, smooth((t - 0.1) / 0.2));
+	if (t < 0.9) return max * lerp(1, 0.2, smooth((t - 0.3) / 0.6));
+	return max * lerp(0.2, 0.16, (t - 0.9) / 0.1);
 }
 
 if (canvas) {
@@ -160,6 +170,10 @@ if (canvas) {
 	let frame = 0;
 	let last = 0;
 	let clock = 0;
+	let night = isNight() ? 1 : 0;
+	let nightTarget = night;
+	let fireflies = [];
+	let glowSprite = null;
 	const isStill = () => motionPreference.matches || paused;
 
 	function buildPads() {
@@ -177,7 +191,7 @@ if (canvas) {
 				x, y, r,
 				angle: rand() * TAU,
 				phase: rand() * TAU,
-				edge: Array.from({ length: 24 }, (_, k) => 1 + Math.sin(k * 0.9 + flower * 20) * 0.025 + lerp(-0.025, 0.025, rand())),
+				seed: Math.floor(rand() * 1e9),
 				lotus: flower < 0.38,
 				bud: flower >= 0.38 && flower < 0.6,
 				frog: false,
@@ -203,6 +217,64 @@ if (canvas) {
 		}));
 	}
 
+	function buildFireflies() {
+		const rand = seeded(303);
+		fireflies = Array.from({ length: width < 768 ? 7 : 12 }, () => ({
+			x: rand() * width,
+			y: rand() * height,
+			heading: rand() * TAU,
+			speed: lerp(0.18, 0.42, rand()),
+			phase: rand() * TAU,
+			pulse: lerp(0.5, 1.1, rand()),
+			size: lerp(0.8, 1.25, rand()),
+		}));
+	}
+
+	// Un halo doux, dessiné une fois puis réutilisé : chaque luciole ne coûte qu'une copie d'image.
+	function buildGlow() {
+		const size = 64;
+		const sprite = document.createElement('canvas');
+		sprite.width = sprite.height = size;
+		const g = sprite.getContext('2d');
+		const halo = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+		halo.addColorStop(0, colours.firefly);
+		halo.addColorStop(1, 'transparent');
+		g.globalAlpha = 0.45;
+		g.fillStyle = halo;
+		g.fillRect(0, 0, size, size);
+		const core = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size * 0.09);
+		core.addColorStop(0, colours.firefly);
+		core.addColorStop(1, 'transparent');
+		g.globalAlpha = 1;
+		g.fillStyle = core;
+		g.fillRect(0, 0, size, size);
+		glowSprite = sprite;
+	}
+
+	function drawFireflies(dt) {
+		if (night < 0.01) return;
+		if (!glowSprite) buildGlow();
+		ctx.save();
+		ctx.globalCompositeOperation = 'lighter';
+		for (const bug of fireflies) {
+			if (dt > 0) {
+				bug.heading += Math.sin(clock * 0.6 + bug.phase) * 0.9 * dt + (Math.random() - 0.5) * 0.6 * dt;
+				bug.x += Math.cos(bug.heading) * bug.speed * dt * 60;
+				bug.y += Math.sin(bug.heading) * bug.speed * dt * 60 - Math.sin(clock * 1.3 + bug.phase) * 0.12 * dt * 60;
+				if (bug.x < -30) bug.x = width + 30;
+				if (bug.x > width + 30) bug.x = -30;
+				if (bug.y < -30) bug.y = height + 30;
+				if (bug.y > height + 30) bug.y = -30;
+			}
+			// Elles s'allument et s'éteignent lentement, chacune à son rythme.
+			const blink = dt > 0 ? Math.pow(0.5 + 0.5 * Math.sin(clock * bug.pulse + bug.phase), 2.2) : 0.7;
+			const size = 46 * bug.size * Math.max(0.8, scale);
+			ctx.globalAlpha = night * (0.12 + blink * 0.88);
+			ctx.drawImage(glowSprite, bug.x - size / 2, bug.y - size / 2, size, size);
+		}
+		ctx.restore();
+	}
+
 	function resize() {
 		ratio = Math.min(window.devicePixelRatio || 1, 2);
 		width = window.innerWidth;
@@ -217,6 +289,7 @@ if (canvas) {
 		}
 		buildPads();
 		buildPetals();
+		buildFireflies();
 	}
 
 	/* Les zones de texte : les koïs les contournent comme des rochers.
@@ -456,16 +529,20 @@ if (canvas) {
 		}
 	}
 
-	/* Dessin des koïs, à l'aquarelle d'après la planche de référence.
-	 * Rien n'est créé dans la boucle : chaque koï garde sa silhouette dans des tableaux typés. */
+	/* Les koïs, d'après nature : vus de dessus, juste sous la surface.
+	 * Un corps fuselé et modelé (flancs plus sombres, dos qui accroche la lumière), des plaques
+	 * aux bords nets, un fin filet d'écailles, des nageoires translucides à rayons.
+	 * Rien n'est créé dans la boucle à part quelques chemins : la silhouette vit dans des tableaux typés.
+	 * La lumière vient d'en haut à gauche, comme sur l'eau. */
 	let fade = 1; // visibilité du koï dessiné : il s'efface quand il plonge sous un texte
+	const FLANKS = [[1.2, 0.12], [0.8, 0.12], [0.45, 0.14]];
 
 	function outline(fish) {
 		undulate(fish);
 		const pts = fish.body;
 		const s = fish.shape;
 		const n = s.n;
-		const max = fish.len * 0.175;
+		const max = fish.len * 0.135;
 		s.max = max;
 		for (let i = 0; i < n; i++) {
 			const a = pts[i > 0 ? i - 1 : 0];
@@ -480,8 +557,8 @@ if (canvas) {
 			s.right[i * 2 + 1] = pts[i].y - Math.cos(dir) * w;
 		}
 		s.forward = s.dirs[0];
-		s.noseX = pts[0].x + Math.cos(s.forward) * s.widths[0] * 1.55;
-		s.noseY = pts[0].y + Math.sin(s.forward) * s.widths[0] * 1.55;
+		s.noseX = pts[0].x + Math.cos(s.forward) * s.widths[0] * 1.3;
+		s.noseY = pts[0].y + Math.sin(s.forward) * s.widths[0] * 1.3;
 		return s;
 	}
 
@@ -504,76 +581,104 @@ if (canvas) {
 		ctx.closePath();
 	}
 
-	// Un lavis : un premier passage qui fuse sur les bords, puis le pigment qui se dépose au contour.
-	function wash(fill, alpha, bleed, edge = fill) {
-		ctx.save();
-		ctx.globalAlpha = alpha * fade;
-		ctx.fillStyle = fill;
-		ctx.shadowColor = edge;
-		ctx.shadowBlur = bleed * ratio;
-		ctx.fill();
-		ctx.restore();
-		ctx.save();
-		ctx.globalAlpha = alpha * 0.4 * fade;
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.strokeStyle = edge;
-		ctx.lineWidth = 1.3;
-		ctx.stroke();
-		ctx.restore();
+	// Un point du corps donné en coordonnées du poisson (t le long, side sur la largeur) :
+	// il suit la courbure, si bien que taches et écailles plient avec le koï au lieu de glisser dessus.
+	let bx = 0;
+	let by = 0;
+	let bdir = 0;
+	let bw = 0;
+	function bodyPoint(fish, s, t, side) {
+		const f = t * (s.n - 1);
+		const i = clamp(Math.floor(f), 0, s.n - 2);
+		const u = f - i;
+		const a = fish.body[i];
+		const b = fish.body[i + 1];
+		bdir = s.dirs[i] + wrapAngle(s.dirs[i + 1] - s.dirs[i]) * u;
+		bw = Math.max(0, lerp(s.widths[i], s.widths[i + 1], u));
+		bx = lerp(a.x, b.x, u) - Math.sin(bdir) * bw * side;
+		by = lerp(a.y, b.y, u) + Math.cos(bdir) * bw * side;
 	}
 
-	// Dégradé d'une nageoire, de la base vers la pointe ; créé une fois par koï et par nageoire,
-	// dans le repère local de la nageoire, puis réutilisé à chaque image.
+	// Une ligne le long du dos, décalée vers la lumière (lean > 0) ou vers l'ombre (lean < 0).
+	// Le décalage varie en douceur avec l'orientation du koï, sans jamais sauter d'un flanc à l'autre.
+	function spineLine(fish, s, from, to, lean) {
+		ctx.beginPath();
+		for (let k = 0; k <= 16; k++) {
+			const t = lerp(from, to, k / 16);
+			bodyPoint(fish, s, t, 0);
+			bodyPoint(fish, s, t, lean * (0.6 * Math.sin(bdir) - 0.8 * Math.cos(bdir)));
+			if (k === 0) ctx.moveTo(bx, by);
+			else ctx.lineTo(bx, by);
+		}
+	}
+
+	// Dégradé d'une nageoire, de la base vers la pointe ; créé une fois par koï et par nageoire.
 	function finGradient(fish, key, length) {
 		if (!fish.gradients[key]) {
 			const gradient = ctx.createLinearGradient(0, 0, length, 0);
 			gradient.addColorStop(0, colours[fish.pattern.fin]);
-			gradient.addColorStop(0.5, colours[fish.pattern.fin]);
+			gradient.addColorStop(0.45, colours[fish.pattern.fin]);
 			gradient.addColorStop(1, colours[fish.pattern.tip]);
 			fish.gradients[key] = gradient;
 		}
 		return fish.gradients[key];
 	}
 
-	// Nageoire en éventail, translucide, avec ses rayons
-	function finFan(fish, key, x, y, angle, mirror, length, spread, alpha, stripes, base) {
-		const rays = colours[DEEP[fish.pattern.fin]];
-		ctx.save();
-		ctx.translate(x, y);
-		ctx.rotate(angle);
-		ctx.scale(1, mirror);
+	function finShape(length, spread) {
 		ctx.beginPath();
 		ctx.moveTo(0, -spread * 0.12);
 		ctx.bezierCurveTo(length * 0.3, -spread * 0.95, length * 0.85, -spread * 1.05, length, -spread * 0.35);
 		ctx.quadraticCurveTo(length * 1.08, spread * 0.25, length * 0.78, spread * 0.6);
 		ctx.bezierCurveTo(length * 0.5, spread * 0.62, length * 0.2, spread * 0.4, 0, spread * 0.12);
 		ctx.closePath();
-		wash(finGradient(fish, key, length), alpha, 2, colours[fish.pattern.fin]);
+	}
+
+	// Nageoire en éventail : une membrane translucide où l'on voit l'eau, tendue sur de fins rayons.
+	function finFan(fish, key, x, y, angle, mirror, length, spread, alpha, stripes) {
+		ctx.save();
+		ctx.translate(x, y);
+		ctx.rotate(angle);
+		ctx.scale(1, mirror);
+		finShape(length, spread);
+		ctx.globalAlpha = alpha * fade;
+		ctx.fillStyle = finGradient(fish, key, length);
+		ctx.fill();
 		ctx.save();
 		ctx.clip();
-		if (base) {
-			ctx.globalAlpha = 0.7 * fade;
-			ctx.fillStyle = colours.ink;
-			ctx.beginPath();
-			ctx.ellipse(0, 0, length * 0.3, spread * 0.6, 0, 0, TAU);
-			ctx.fill();
-		}
-		ctx.globalCompositeOperation = 'multiply';
-		for (let k = 0; k < 8; k++) {
-			const a = lerp(-0.62, 0.5, k / 7);
-			const stripe = stripes && (k === 2 || k === 5);
-			ctx.globalAlpha = (stripe ? 0.6 : alpha * 0.5) * fade;
-			ctx.strokeStyle = stripe ? colours.ink : rays;
-			ctx.lineWidth = stripe ? 1.6 : 0.7;
-			ctx.beginPath();
-			ctx.moveTo(length * 0.06, 0);
+		ctx.lineCap = 'round';
+		ctx.strokeStyle = colours[DEEP[fish.pattern.fin]];
+		ctx.lineWidth = 0.6;
+		ctx.globalAlpha = 0.4 * fade;
+		ctx.beginPath();
+		for (let k = 0; k < 11; k++) {
+			const a = lerp(-0.62, 0.5, k / 10);
+			ctx.moveTo(length * 0.04, 0);
 			ctx.quadraticCurveTo(length * 0.5 * Math.cos(a), spread * Math.sin(a) * 0.9, length * Math.cos(a) * 1.02, spread * Math.sin(a) * 1.5);
+		}
+		ctx.stroke();
+		if (stripes) {
+			ctx.strokeStyle = colours.ink;
+			ctx.lineWidth = 1.5;
+			ctx.globalAlpha = 0.6 * fade;
+			ctx.beginPath();
+			for (const k of [3, 6]) {
+				const a = lerp(-0.62, 0.5, k / 10);
+				ctx.moveTo(length * 0.04, 0);
+				ctx.quadraticCurveTo(length * 0.5 * Math.cos(a), spread * Math.sin(a) * 0.9, length * Math.cos(a) * 1.02, spread * Math.sin(a) * 1.5);
+			}
 			ctx.stroke();
 		}
 		ctx.restore();
+		// Le bord de la membrane, plus clair
+		finShape(length, spread);
+		ctx.globalAlpha = 0.2 * fade;
+		ctx.strokeStyle = colours.white;
+		ctx.lineWidth = 0.8;
+		ctx.stroke();
 		ctx.restore();
 	}
 
+	// La queue : deux lobes fourchus, translucides, qui suivent l'onde de nage avec un temps de retard.
 	function drawTail(fish) {
 		const pts = fish.body;
 		const n = pts.length;
@@ -582,60 +687,45 @@ if (canvas) {
 		const long = fish.pattern.long;
 		const sway = Math.sin(fish.swim - WAVE - 1.1) * (long ? 0.3 : 0.22);
 		const curl = Math.sin(fish.swim - WAVE - 1.9) * (long ? 0.35 : 0.2);
-		const L = fish.len * (long ? 0.52 : 0.3);
-		const S = fish.len * (long ? 0.22 : 0.15);
+		const L = fish.len * (long ? 0.5 : 0.28);
+		const S = fish.len * (long ? 0.2 : 0.13);
 		ctx.save();
 		ctx.translate(tail.x - Math.cos(dir) * fish.seg * 0.6, tail.y - Math.sin(dir) * fish.seg * 0.6);
 		ctx.rotate(dir + sway);
 		ctx.beginPath();
 		ctx.moveTo(0, -S * 0.2);
 		ctx.bezierCurveTo(L * 0.4, -S * 0.45, L * 0.78, -S * (1.15 + curl), L * (1.02 + curl * 0.1), -S * (1.05 + curl));
-		ctx.quadraticCurveTo(L * 0.66, -S * 0.25, L * 0.7, 0);
-		ctx.quadraticCurveTo(L * 0.66, S * 0.25, L * (1.02 - curl * 0.1), S * (1.05 - curl));
+		ctx.quadraticCurveTo(L * 0.62, -S * 0.2, L * 0.66, 0);
+		ctx.quadraticCurveTo(L * 0.62, S * 0.2, L * (1.02 - curl * 0.1), S * (1.05 - curl));
 		ctx.bezierCurveTo(L * 0.78, S * (1.15 - curl), L * 0.4, S * 0.45, 0, S * 0.2);
 		ctx.closePath();
-		wash(finGradient(fish, 'tail', L), long ? 0.7 : 0.62, 2.5, colours[fish.pattern.fin]);
+		ctx.globalAlpha = (long ? 0.62 : 0.55) * fade;
+		ctx.fillStyle = finGradient(fish, 'tail', L);
+		ctx.fill();
 		ctx.save();
 		ctx.clip();
-		ctx.globalCompositeOperation = 'multiply';
 		ctx.strokeStyle = colours[DEEP[fish.pattern.fin]];
-		ctx.lineWidth = 0.7;
-		ctx.globalAlpha = 0.32 * fade;
-		for (let k = 0; k < 13; k++) {
-			const a = lerp(-1, 1, k / 12);
-			ctx.beginPath();
+		ctx.lineWidth = 0.6;
+		ctx.globalAlpha = 0.38 * fade;
+		ctx.beginPath();
+		for (let k = 0; k < 15; k++) {
+			const a = lerp(-1, 1, k / 14);
 			ctx.moveTo(0, a * S * 0.15);
 			ctx.quadraticCurveTo(L * 0.5, a * S * 0.55, L * 1.05, a * S * (1.1 + (a < 0 ? curl : -curl)));
-			ctx.stroke();
 		}
+		ctx.stroke();
 		ctx.restore();
 		ctx.restore();
 	}
 
-	// Un point du corps donné en coordonnées du poisson (t le long, side sur la largeur) :
-	// il suit la courbure, si bien que les taches plient avec le koï au lieu de glisser dessus.
-	let bx = 0;
-	let by = 0;
-	function bodyPoint(fish, s, t, side) {
-		const f = t * (s.n - 1);
-		const i = clamp(Math.floor(f), 0, s.n - 2);
-		const u = f - i;
-		const a = fish.body[i];
-		const b = fish.body[i + 1];
-		const dir = s.dirs[i] + wrapAngle(s.dirs[i + 1] - s.dirs[i]) * u;
-		const w = Math.max(0, lerp(s.widths[i], s.widths[i + 1], u)) * side;
-		bx = lerp(a.x, b.x, u) - Math.sin(dir) * w;
-		by = lerp(a.y, b.y, u) + Math.cos(dir) * w;
-	}
-
-	// Tache : un lavis léger qui lie les écailles entre elles (plus franc sur la tête, où il n'y a pas d'écailles).
-	function blobPath(fish, s, item, edge, shrink) {
+	// Plaque de couleur : un contour net, à peine ondulé (le « kiwa » des éleveurs).
+	function blobPath(fish, s, item, edge) {
 		const steps = edge.length;
 		const total = steps * 2;
 		ctx.beginPath();
 		for (let k = 0; k <= total; k++) {
 			const a = (k / total) * TAU;
-			const r = ((edge[(k >> 1) % steps] + edge[((k + 1) >> 1) % steps]) / 2) * shrink;
+			const r = (edge[(k >> 1) % steps] + edge[((k + 1) >> 1) % steps]) / 2;
 			bodyPoint(fish, s, item.t + Math.cos(a) * item.along * r, item.side + Math.sin(a) * item.across * r);
 			if (k === 0) ctx.moveTo(bx, by);
 			else ctx.lineTo(bx, by);
@@ -643,62 +733,46 @@ if (canvas) {
 		ctx.closePath();
 	}
 
-	// Les écailles, de la queue vers la tête pour que chacune chevauche la suivante :
-	// une touche de couleur sur les taches, un liseré plus sombre sur toutes.
+	// Le filet d'écailles : un liseré sombre au bord libre de chaque écaille (tourné vers la queue)
+	// et un fil de lumière juste devant, ce qui donne le relief. Un chemin par couleur, tracé d'un coup.
+	const scaleKeys = ['base', ...SPOT_COLOURS];
 	function drawScales(fish, s) {
-		const pts = fish.body;
 		const cells = fish.cells;
-		const netColour = colours[DEEP[fish.pattern.base]];
-		const rx = fish.seg * 0.64;
-		ctx.lineWidth = 0.9;
-		for (let k = fish.cellCount - 1; k >= 0; k--) {
-			const o = k * 4;
-			const i = cells[o];
-			const c = cells[o + 1];
-			const ci = cells[o + 2];
-			const dir = s.dirs[i];
-			const w = s.widths[i];
-			const x = pts[i].x - Math.sin(dir) * w * c;
-			const y = pts[i].y + Math.cos(dir) * w * c;
-			const ry = Math.max(1.5, w * 0.25);
-			if (ci >= 0) {
-				const key = SPOT_COLOURS[ci];
-				ctx.globalCompositeOperation = 'source-over';
-				ctx.globalAlpha = cells[o + 3] * fade;
-				ctx.fillStyle = colours[key];
-				ctx.beginPath();
-				ctx.ellipse(x, y, rx, ry, dir, 0, TAU);
-				ctx.fill();
-				ctx.globalCompositeOperation = 'multiply';
-				ctx.globalAlpha = 0.5 * fade;
-				ctx.strokeStyle = colours[DEEP[key]];
-			} else {
-				ctx.globalCompositeOperation = 'multiply';
-				ctx.globalAlpha = fish.pattern.net * fade;
-				ctx.strokeStyle = netColour;
-			}
-			ctx.beginPath();
-			ctx.ellipse(x, y, rx, ry, dir, Math.PI - 1.25, Math.PI + 1.25);
-			ctx.stroke();
+		const metal = fish.pattern.metallic;
+		const rx = fish.len * 0.026;
+		const edges = scaleKeys.map(() => new Path2D());
+		const shine = new Path2D();
+		const a0 = Math.PI - 1.2;
+		const a1 = Math.PI + 1.2;
+		for (let k = 0; k < fish.cellCount; k++) {
+			const o = k * 3;
+			bodyPoint(fish, s, cells[o], cells[o + 1]);
+			const ry = Math.max(1.2, bw * 0.17);
+			const cos = Math.cos(bdir);
+			const sin = Math.sin(bdir);
+			const ex = Math.cos(a0) * rx;
+			const ey = Math.sin(a0) * ry;
+			const path = edges[cells[o + 2] + 1];
+			path.moveTo(bx + ex * cos - ey * sin, by + ex * sin + ey * cos);
+			path.ellipse(bx, by, rx, ry, bdir, a0, a1);
+			const fx = bx + cos * rx * 0.35;
+			const fy = by + sin * rx * 0.35;
+			shine.moveTo(fx + ex * cos - ey * sin, fy + ex * sin + ey * cos);
+			shine.ellipse(fx, fy, rx, ry, bdir, a0, a1);
+		}
+		ctx.lineWidth = 0.8;
+		ctx.globalCompositeOperation = 'multiply';
+		for (let c = 0; c < scaleKeys.length; c++) {
+			const key = c === 0 ? fish.pattern.base : scaleKeys[c];
+			ctx.strokeStyle = colours[DEEP[key]];
+			ctx.globalAlpha = (key === 'white' ? 0.3 : 0.4) * (metal && c === 0 ? 0.55 : 1) * fade;
+			ctx.stroke(edges[c]);
 		}
 		ctx.globalCompositeOperation = 'source-over';
-	}
-
-	// Grain du papier : des points de pigment fixes, comme sur une feuille d'aquarelle.
-	let grain = null;
-	function buildGrain() {
-		const tile = document.createElement('canvas');
-		tile.width = tile.height = 160;
-		const g = tile.getContext('2d');
-		const rand = seeded(11);
-		g.fillStyle = colours.shade;
-		for (let i = 0; i < 1400; i++) {
-			g.globalAlpha = lerp(0.15, 0.7, rand());
-			g.beginPath();
-			g.arc(rand() * 160, rand() * 160, lerp(0.3, 1.3, rand()), 0, TAU);
-			g.fill();
-		}
-		grain = ctx.createPattern(tile, 'repeat');
+		ctx.strokeStyle = colours.white;
+		ctx.lineWidth = 0.7;
+		ctx.globalAlpha = (metal ? 0.4 : 0.14) * fade;
+		ctx.stroke(shine);
 	}
 
 	function drawKoi(fish) {
@@ -717,9 +791,9 @@ if (canvas) {
 		ctx.save();
 		ctx.globalAlpha = fade;
 		ctx.shadowColor = colours.shadow;
-		ctx.shadowBlur = fish.len * 0.07 * ratio;
-		ctx.shadowOffsetX = (away + fish.len * 0.08) * ratio;
-		ctx.shadowOffsetY = fish.len * 0.13 * ratio;
+		ctx.shadowBlur = fish.len * 0.09 * ratio;
+		ctx.shadowOffsetX = (away + fish.len * 0.1) * ratio;
+		ctx.shadowOffsetY = fish.len * 0.16 * ratio;
 		tracePath(s, -away, 0);
 		ctx.fillStyle = colours.shadow;
 		ctx.fill();
@@ -730,420 +804,874 @@ if (canvas) {
 		for (let side = -1; side <= 1; side += 2) {
 			const w = s.widths[pel] * 0.75;
 			const d = s.dirs[pel];
-			finFan(fish, 'pel', pts[pel].x - Math.sin(d) * w * side, pts[pel].y + Math.cos(d) * w * side, d + Math.PI - side * 0.75, side, fish.len * (long ? 0.17 : 0.12), fish.len * 0.045, 0.55, false, false);
+			finFan(fish, 'pel', pts[pel].x - Math.sin(d) * w * side, pts[pel].y + Math.cos(d) * w * side, d + Math.PI - side * 0.75, side, fish.len * (long ? 0.17 : 0.11), fish.len * 0.04, 0.45, false);
 		}
 		const pec = Math.round((n - 1) * 0.2);
 		for (let side = -1; side <= 1; side += 2) {
 			const w = s.widths[pec] * 0.82;
 			const d = s.dirs[pec];
-			finFan(fish, 'pec', pts[pec].x - Math.sin(d) * w * side, pts[pec].y + Math.cos(d) * w * side, d + Math.PI - side * (0.95 + paddle), side, fish.len * (long ? 0.34 : 0.24), fish.len * (long ? 0.13 : 0.1), 0.6, pattern.stripes, false);
+			finFan(fish, 'pec', pts[pec].x - Math.sin(d) * w * side, pts[pec].y + Math.cos(d) * w * side, d + Math.PI - side * (0.95 + paddle), side, fish.len * (long ? 0.32 : 0.2), fish.len * (long ? 0.12 : 0.085), 0.5, pattern.stripes);
 		}
 		drawTail(fish);
 
-		// Halo mouillé, puis le lavis du corps
+		// Le corps, puis tout ce qui est peint dessus, découpé à sa silhouette
 		ctx.save();
 		tracePath(s);
-		ctx.globalAlpha = 0.18 * fade;
-		ctx.fillStyle = deep;
-		ctx.shadowColor = deep;
-		ctx.shadowBlur = fish.len * 0.06 * ratio;
+		ctx.globalAlpha = fade;
+		ctx.fillStyle = base;
 		ctx.fill();
-		ctx.restore();
-		tracePath(s);
-		wash(base, 0.96, 3.5);
-
-		ctx.save();
-		tracePath(s);
 		ctx.clip();
+
 		for (let k = 0; k < pattern.spots.length; k++) {
 			const item = pattern.spots[k];
-			blobPath(fish, s, item, fish.edges[k], 1);
-			wash(colours[item.colour], item.t < 0.15 ? 0.88 : 0.32, 3, colours[item.colour]);
+			blobPath(fish, s, item, fish.edges[k]);
+			ctx.globalAlpha = 0.97 * fade;
+			ctx.fillStyle = colours[item.colour];
+			ctx.fill();
 		}
 		drawScales(fish, s);
 
-		// Modelé : les flancs plus sombres (lavande sur le blanc, orange brûlé sur l'orange)
+		// Le modelé : un corps rond, plus sombre vers les flancs, plus encore du côté de l'ombre
 		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = 0.3 * fade;
 		ctx.strokeStyle = deep;
-		ctx.lineWidth = s.max * 0.85;
-		tracePath(s);
-		ctx.stroke();
-		if (!grain) buildGrain();
-		ctx.globalAlpha = 0.14 * fade;
-		ctx.fillStyle = grain;
-		ctx.fill();
-		ctx.globalCompositeOperation = 'source-over';
-
-		// Reflet côté lumière (la lumière vient d'en haut à gauche)
-		ctx.globalAlpha = pattern.sheen * fade;
-		ctx.strokeStyle = colours.white;
-		ctx.lineWidth = s.max * 0.34;
-		ctx.lineCap = 'round';
-		ctx.shadowColor = colours.white;
-		ctx.shadowBlur = 6 * ratio;
-		ctx.beginPath();
-		const end = Math.round(n * 0.62);
-		for (let i = 2; i < end; i++) {
-			let nx = -Math.sin(s.dirs[i]);
-			let ny = Math.cos(s.dirs[i]);
-			if (nx * -0.6 + ny * -0.8 < 0) { nx = -nx; ny = -ny; }
-			const x = pts[i].x + nx * s.widths[i] * 0.34;
-			const y = pts[i].y + ny * s.widths[i] * 0.34;
-			if (i === 2) ctx.moveTo(x, y);
-			else ctx.lineTo(x, y);
-		}
-		ctx.stroke();
-		ctx.restore();
-
-		// Nageoire dorsale : un ruban le long du dos, qui suit la nage
-		ctx.save();
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = 0.28 * fade;
-		ctx.strokeStyle = colours[DEEP[pattern.fin]];
-		ctx.lineCap = 'round';
-		const from = Math.round((n - 1) * 0.36);
-		const to = Math.round((n - 1) * 0.74);
-		for (let i = from; i < to; i++) {
-			const lean = Math.sin(fish.swim - i * 0.35) * s.widths[i] * 0.18;
-			const d = s.dirs[i];
-			ctx.lineWidth = Math.max(1, s.max * 0.16 * (1 - (i - from) / (to - from)) + 1);
-			ctx.beginPath();
-			ctx.moveTo(pts[i].x - Math.sin(d) * lean, pts[i].y + Math.cos(d) * lean);
-			ctx.lineTo(pts[i + 1].x - Math.sin(d) * lean, pts[i + 1].y + Math.cos(d) * lean);
+		ctx.lineJoin = 'round';
+		for (const [w, a] of FLANKS) {
+			ctx.globalAlpha = a * fade;
+			ctx.lineWidth = s.max * w;
+			tracePath(s);
 			ctx.stroke();
 		}
+		ctx.lineCap = 'round';
+		ctx.globalAlpha = 0.16 * fade;
+		ctx.lineWidth = s.max * 0.9;
+		spineLine(fish, s, 0.02, 0.95, -0.95);
+		ctx.stroke();
+		ctx.globalCompositeOperation = 'source-over';
+
+		// Le dos accroche la lumière, puis un reflet mouillé, plus fin, côté soleil
+		ctx.strokeStyle = colours.white;
+		ctx.globalAlpha = 0.1 * fade;
+		ctx.lineWidth = s.max * 0.9;
+		spineLine(fish, s, 0.06, 0.72, 0.2);
+		ctx.stroke();
+		ctx.globalAlpha = 0.12 * fade;
+		ctx.lineWidth = s.max * 0.45;
+		spineLine(fish, s, 0.06, 0.66, 0.3);
+		ctx.stroke();
+		ctx.globalAlpha = pattern.sheen * fade;
+		ctx.lineWidth = Math.max(1, s.max * 0.1);
+		spineLine(fish, s, 0.1, 0.52, 0.42);
+		ctx.stroke();
 		ctx.restore();
 
-		// Barbillons et yeux
+		// Nageoire dorsale : dressée, on la voit presque de profil, couchée du côté où le corps plie
+		const lean = Math.sin(fish.swim - 1.2) * 0.35;
+		ctx.save();
+		ctx.lineCap = 'round';
+		ctx.lineJoin = 'round';
+		ctx.globalAlpha = 0.24 * fade;
+		ctx.strokeStyle = colours[pattern.fin];
+		ctx.lineWidth = s.max * 0.3;
+		ctx.beginPath();
+		for (let k = 0; k <= 10; k++) {
+			bodyPoint(fish, s, lerp(0.34, 0.7, k / 10), lean * (0.4 + k * 0.03));
+			if (k === 0) ctx.moveTo(bx, by);
+			else ctx.lineTo(bx, by);
+		}
+		ctx.stroke();
+		ctx.globalAlpha = 0.45 * fade;
+		ctx.strokeStyle = colours[DEEP[pattern.fin]];
+		ctx.lineWidth = Math.max(1, s.max * 0.07);
+		ctx.beginPath();
+		for (let k = 0; k <= 10; k++) {
+			bodyPoint(fish, s, lerp(0.34, 0.7, k / 10), lean * 0.25);
+			if (k === 0) ctx.moveTo(bx, by);
+			else ctx.lineTo(bx, by);
+		}
+		ctx.stroke();
+		ctx.restore();
+
+		// La tête : opercules, narines, barbillons, puis les yeux posés sur les côtés
 		const f = s.forward;
 		const w0 = s.widths[0];
 		ctx.save();
-		ctx.strokeStyle = deep;
 		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = 0.6 * fade;
-		ctx.lineWidth = 1;
+		ctx.strokeStyle = deep;
+		ctx.fillStyle = deep;
 		ctx.lineCap = 'round';
+		ctx.lineWidth = 1;
+		ctx.globalAlpha = 0.3 * fade;
 		for (let side = -1; side <= 1; side += 2) {
-			const sx = s.noseX - Math.cos(f) * w0 * 0.35 - Math.sin(f) * w0 * 0.28 * side;
-			const sy = s.noseY - Math.sin(f) * w0 * 0.35 + Math.cos(f) * w0 * 0.28 * side;
-			const out = f + side * 0.75;
+			ctx.beginPath();
+			bodyPoint(fish, s, 0.21, side * 0.94);
+			ctx.moveTo(bx, by);
+			bodyPoint(fish, s, 0.175, side * 0.55);
+			const cx = bx;
+			const cy = by;
+			bodyPoint(fish, s, 0.15, side * 0.16);
+			ctx.quadraticCurveTo(cx, cy, bx, by);
+			ctx.stroke();
+		}
+		ctx.globalAlpha = 0.5 * fade;
+		for (let side = -1; side <= 1; side += 2) {
+			bodyPoint(fish, s, 0.025, side * 0.36);
+			ctx.beginPath();
+			ctx.arc(bx, by, Math.max(0.7, fish.len * 0.005), 0, TAU);
+			ctx.fill();
+		}
+		ctx.globalAlpha = 0.5 * fade;
+		ctx.lineWidth = 0.9;
+		for (let side = -1; side <= 1; side += 2) {
+			const sx = s.noseX - Math.cos(f) * w0 * 0.3 - Math.sin(f) * w0 * 0.3 * side;
+			const sy = s.noseY - Math.sin(f) * w0 * 0.3 + Math.cos(f) * w0 * 0.3 * side;
+			const out = f + side * 0.8;
 			ctx.beginPath();
 			ctx.moveTo(sx, sy);
-			ctx.quadraticCurveTo(sx + Math.cos(f + side * 0.3) * w0 * 0.3, sy + Math.sin(f + side * 0.3) * w0 * 0.3, sx + Math.cos(out) * w0 * 0.42, sy + Math.sin(out) * w0 * 0.42);
+			ctx.quadraticCurveTo(sx + Math.cos(f + side * 0.3) * w0 * 0.25, sy + Math.sin(f + side * 0.3) * w0 * 0.25, sx + Math.cos(out) * w0 * 0.34, sy + Math.sin(out) * w0 * 0.34);
 			ctx.stroke();
 		}
 		ctx.restore();
 
 		ctx.save();
-		ctx.globalAlpha = fade;
+		const r = Math.max(1.3, fish.len * 0.011);
 		for (let side = -1; side <= 1; side += 2) {
-			const d = s.dirs[1];
-			const w = s.widths[1] * 0.86;
-			const ex = pts[1].x - Math.sin(d) * w * side;
-			const ey = pts[1].y + Math.cos(d) * w * side;
-			const r = Math.max(1.6, fish.len * 0.016);
+			bodyPoint(fish, s, 0.085, side * 0.86);
+			ctx.globalAlpha = 0.8 * fade;
+			ctx.fillStyle = colours.gold;
+			ctx.beginPath();
+			ctx.ellipse(bx, by, r * 1.35, r * 1.1, bdir, 0, TAU);
+			ctx.fill();
+			ctx.globalAlpha = fade;
 			ctx.fillStyle = colours.ink;
 			ctx.beginPath();
-			ctx.ellipse(ex, ey, r * 1.25, r, d, 0, TAU);
+			ctx.ellipse(bx, by, r, r * 0.85, bdir, 0, TAU);
 			ctx.fill();
+			ctx.globalAlpha = 0.75 * fade;
 			ctx.fillStyle = colours.white;
 			ctx.beginPath();
-			ctx.arc(ex + Math.cos(d) * r * 0.35, ey + Math.sin(d) * r * 0.35, r * 0.35, 0, TAU);
+			ctx.arc(bx - r * 0.3, by - r * 0.35, r * 0.3, 0, TAU);
 			ctx.fill();
 		}
 		ctx.restore();
 		fade = 1;
 	}
 
-	/* Nénuphars, lotus, grenouille, à l'aquarelle */
-	function petal(length, breadth) {
-		ctx.beginPath();
-		ctx.moveTo(0, 0);
-		ctx.bezierCurveTo(breadth, -length * 0.3, breadth * 0.75, -length * 0.82, 0, -length);
-		ctx.bezierCurveTo(-breadth * 0.75, -length * 0.82, -breadth, -length * 0.3, 0, 0);
-		ctx.closePath();
+	/* Nénuphars, d'après nature. Chaque feuille, chaque fleur et chaque bouton est peint une seule fois
+	 * dans sa propre image (avec tout son détail), puis simplement recopié à chaque image de l'animation. */
+
+	// Une tache douce sans dégradé transparent : l'ombre floue d'un disque dessiné hors champ.
+	function softDot(g, px, x, y, radius, colour, alpha) {
+		g.save();
+		g.globalAlpha = alpha;
+		g.shadowColor = colour;
+		g.shadowBlur = radius * px;
+		g.shadowOffsetX = 10000 * px;
+		g.fillStyle = colour;
+		g.beginPath();
+		g.arc(x - 10000, y, radius * 0.55, 0, TAU);
+		g.fill();
+		g.restore();
 	}
 
-	// Un pétale peint : pâle à la base, rose vif à la pointe, une nervure, le pigment au bord.
-	function paintPetal(length, breadth, alpha, tip) {
-		petal(length, breadth);
-		const gradient = ctx.createLinearGradient(0, 0, 0, -length);
-		gradient.addColorStop(0, colours.petal);
-		gradient.addColorStop(0.55, colours.lotus);
-		gradient.addColorStop(1, tip);
-		ctx.save();
-		ctx.globalAlpha = alpha;
-		ctx.fillStyle = gradient;
-		ctx.shadowColor = colours.lotus;
-		ctx.shadowBlur = 2.5 * ratio;
-		ctx.fill();
-		ctx.restore();
-		ctx.save();
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = alpha * 0.45;
-		ctx.strokeStyle = colours.lotusDeep;
-		ctx.lineWidth = 1;
-		ctx.stroke();
-		ctx.globalAlpha = alpha * 0.25;
-		ctx.beginPath();
-		ctx.moveTo(0, -length * 0.1);
-		ctx.quadraticCurveTo(breadth * 0.08, -length * 0.5, 0, -length * 0.88);
-		ctx.stroke();
-		ctx.restore();
+	function makeSprite(extent, paint) {
+		const px = ratio;
+		const size = Math.max(2, Math.ceil(extent * 2 * px));
+		const sprite = document.createElement('canvas');
+		sprite.width = sprite.height = size;
+		const g = sprite.getContext('2d');
+		g.translate(size / 2, size / 2);
+		g.scale(px, px);
+		paint(g, px);
+		return sprite;
 	}
 
-	function drawLotus(size, t) {
-		const breathe = 1 + Math.sin(t * 0.8) * 0.025;
+	// La forme d'une feuille : presque ronde, une fente fine jusqu'au centre (l'encoche est à l'angle 0),
+	// un bord légèrement ondulé, parfois un morceau de bord relevé qui laisse voir le revers.
+	function padGeometry(r, seed) {
+		const rand = seeded(seed);
+		const notch = lerp(0.08, 0.15, rand());
+		const lobes = Array.from({ length: 5 }, () => [rand() * TAU, lerp(0.005, 0.018, rand()), Math.floor(lerp(2, 8, rand()))]);
+		const curlAt = rand() < 0.55 ? lerp(1.2, TAU - 1.2, rand()) : -10;
+		const curlWidth = lerp(0.45, 1, rand());
+		const radius = (a, curled) => {
+			let f = 1;
+			for (const [phase, amp, freq] of lobes) f += Math.sin(a * freq + phase) * amp;
+			if (curled) {
+				const d = wrapAngle(a - curlAt) / curlWidth;
+				if (Math.abs(d) < 1) f -= 0.035 * Math.cos((d * Math.PI) / 2) ** 2;
+			}
+			return f;
+		};
+		const trace = (g, curled, grow = 1) => {
+			g.beginPath();
+			g.moveTo(r * 0.04, 0);
+			const steps = 120;
+			for (let k = 0; k <= steps; k++) {
+				const a = notch + (k / steps) * (TAU - 2 * notch);
+				const rr = r * radius(a, curled) * grow;
+				g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+			}
+			g.closePath();
+		};
+		return { rand, notch, trace };
+	}
+
+	function paintPadShadow(g, px, r, seed) {
+		const { trace } = padGeometry(r, seed);
+		g.save();
+		g.shadowColor = colours.shadow;
+		g.shadowBlur = r * 0.1 * px;
+		g.shadowOffsetX = 10000 * px;
+		g.translate(-10000, 0);
+		trace(g, false);
+		g.fillStyle = colours.shadow;
+		g.fill();
+		g.restore();
+	}
+
+	function paintPad(g, px, r, seed) {
+		const { rand, notch, trace } = padGeometry(r, seed);
+
+		// La ligne d'eau : un fin ménisque sombre tout autour de la feuille
+		g.save();
+		g.globalAlpha = 0.4;
+		g.shadowColor = colours.leafDeep;
+		g.shadowBlur = 3 * px;
+		g.fillStyle = colours.leafDeep;
+		trace(g, false, 1.012);
+		g.fill();
+		g.restore();
+
+		// Le revers bordeaux, qu'on ne voit que là où le bord se relève
+		trace(g, false);
+		g.fillStyle = colours.leafUnder;
+		g.fill();
+
+		// La face : cireuse, plus claire au centre
+		g.save();
+		trace(g, true);
+		const face = g.createRadialGradient(-r * 0.12, -r * 0.1, r * 0.05, 0, 0, r * 1.02);
+		face.addColorStop(0, colours.leafLight);
+		face.addColorStop(0.6, colours.leaf);
+		face.addColorStop(0.9, colours.leaf);
+		face.addColorStop(1, colours.leafDeep);
+		g.fillStyle = face;
+		g.fill();
+		g.clip();
+
+		// Marbrures : des zones plus sombres, plus claires, un peu de rouille vers le bord
+		for (let i = 0; i < 24; i++) {
+			const a = rand() * TAU;
+			const d = Math.sqrt(rand()) * r * 0.95;
+			const tone = rand();
+			const colour = tone < 0.5 ? colours.leafDeep : tone < 0.82 ? colours.leafLight : d > r * 0.55 ? colours.leafUnder : colours.leafOld;
+			softDot(g, px, Math.cos(a) * d, Math.sin(a) * d, r * lerp(0.1, 0.32, rand()), colour, lerp(0.18, 0.38, rand()));
+		}
+
+		// Nervures en relief : un fil clair et, juste à côté, un fil sombre ; elles fourchent vers le bord
+		const count = Math.round(lerp(18, 24, rand()));
+		const veins = Array.from({ length: count }, (_, i) => ({
+			a: notch + 0.14 + ((i + 0.5) / count) * (TAU - 2 * notch - 0.28),
+			bend: 0.1 + lerp(-0.05, 0.05, rand()),
+			fork: lerp(0.5, 0.72, rand()),
+			spread: lerp(0.05, 0.1, rand()),
+		}));
+		const vein = (path, off) => {
+			for (const v of veins) {
+				const ox = -Math.sin(v.a) * off;
+				const oy = Math.cos(v.a) * off;
+				const at = (d, a) => [Math.cos(a) * d + ox, Math.sin(a) * d + oy];
+				const end = at(r * v.fork, v.a + v.bend);
+				path.moveTo(...at(r * 0.03, v.a));
+				path.quadraticCurveTo(...at(r * v.fork * 0.55, v.a + v.bend * 0.5), ...end);
+				for (const side of [-1, 1]) {
+					path.moveTo(...end);
+					path.quadraticCurveTo(...at(r * (v.fork + 0.14), v.a + v.bend + side * v.spread * 0.4), ...at(r * 0.93, v.a + v.bend + side * v.spread));
+				}
+			}
+		};
+		const light = new Path2D();
+		const dark = new Path2D();
+		vein(light, -0.5);
+		vein(dark, 0.6);
+		g.lineCap = 'round';
+		g.lineWidth = Math.max(0.5, r * 0.007);
+		g.globalAlpha = 0.2;
+		g.strokeStyle = colours.leafDeep;
+		g.stroke(dark);
+		g.globalAlpha = 0.26;
+		g.strokeStyle = colours.leafLight;
+		g.stroke(light);
+
+		// Le point d'attache de la tige, au centre
+		g.globalAlpha = 0.5;
+		g.fillStyle = colours.leafDeep;
+		g.beginPath();
+		g.arc(0, 0, r * 0.03, 0, TAU);
+		g.fill();
+
+		// Quelques marques du temps : taches brunes, une morsure au bord
+		const marks = Math.floor(rand() * 3);
+		for (let i = 0; i < marks; i++) {
+			const a = notch + rand() * (TAU - 2 * notch);
+			const d = lerp(0.3, 0.85, rand()) * r;
+			const x = Math.cos(a) * d;
+			const y = Math.sin(a) * d;
+			const size = r * lerp(0.03, 0.06, rand());
+			softDot(g, px, x, y, size * 2.2, colours.leafOld, 0.55);
+			g.globalAlpha = 0.45;
+			g.fillStyle = colours.leafUnder;
+			g.beginPath();
+			g.arc(x, y, size * 0.6, 0, TAU);
+			g.fill();
+		}
+
+		// L'éclat cireux : le ciel qui se reflète, large et doux, côté lumière
+		g.globalCompositeOperation = 'screen';
+		softDot(g, px, -r * 0.32, -r * 0.38, r * 0.7, colours.white, 0.2);
+		softDot(g, px, -r * 0.42, -r * 0.5, r * 0.22, colours.white, 0.22);
+		g.globalCompositeOperation = 'source-over';
+
+		// Des gouttes d'eau perlées sur la cire
+		const drops = 1 + Math.floor(rand() * 4);
+		for (let i = 0; i < drops; i++) {
+			const a = notch + 0.3 + rand() * (TAU - 2 * notch - 0.6);
+			const d = lerp(0.2, 0.75, rand()) * r;
+			const x = Math.cos(a) * d;
+			const y = Math.sin(a) * d;
+			const size = r * lerp(0.022, 0.045, rand());
+			g.globalAlpha = 0.35;
+			g.fillStyle = colours.leafDeep;
+			g.beginPath();
+			g.arc(x + size * 0.35, y + size * 0.45, size, 0, TAU);
+			g.fill();
+			g.globalAlpha = 0.45;
+			g.fillStyle = colours.leafLight;
+			g.beginPath();
+			g.arc(x, y, size, 0, TAU);
+			g.fill();
+			g.globalAlpha = 0.9;
+			g.fillStyle = colours.white;
+			g.beginPath();
+			g.arc(x - size * 0.38, y - size * 0.4, size * 0.28, 0, TAU);
+			g.fill();
+		}
+		g.restore();
+
+		// Le bord : un trait sombre, et le liseré rouge des feuilles qui vieillissent
+		g.save();
+		trace(g, true);
+		g.lineWidth = 1;
+		g.globalAlpha = 0.55;
+		g.strokeStyle = colours.leafDeep;
+		g.stroke();
+		if (rand() < 0.5) {
+			g.lineWidth = Math.max(1, r * 0.025);
+			g.globalAlpha = 0.35;
+			g.strokeStyle = colours.leafUnder;
+			g.stroke();
+		}
+		g.restore();
+
+		// Une morsure au bord, comme mangée par un poisson
+		if (rand() < 0.35) {
+			const a = notch + 0.5 + rand() * (TAU - 2 * notch - 1);
+			g.save();
+			g.globalCompositeOperation = 'destination-out';
+			g.beginPath();
+			g.arc(Math.cos(a) * r * 1.0, Math.sin(a) * r * 1.0, r * lerp(0.05, 0.09, rand()), 0, TAU);
+			g.fill();
+			g.restore();
+		}
+	}
+
+	// Pétale lancéolé, pointé vers le haut (-y), la base au centre de la fleur
+	function petalShape(g, length, breadth) {
+		g.beginPath();
+		g.moveTo(0, 0);
+		g.bezierCurveTo(breadth * 1.1, -length * 0.25, breadth * 0.8, -length * 0.8, 0, -length);
+		g.bezierCurveTo(-breadth * 0.8, -length * 0.8, -breadth * 1.1, -length * 0.25, 0, 0);
+		g.closePath();
+	}
+
+	// La fleur de nymphéa vue de dessus : sépales verts dessous, quatre couronnes de pétales
+	// du blanc au rose, chacune posant une ombre douce sur la précédente, et le cœur d'étamines dorées.
+	function paintLotus(g, px, size, seed) {
+		const rand = seeded(seed + 7);
+		g.save();
+		g.shadowColor = colours.shadow;
+		g.shadowBlur = size * 0.14 * px;
+		g.shadowOffsetX = (10000 + size * 0.08) * px;
+		g.shadowOffsetY = size * 0.12 * px;
+		g.fillStyle = colours.shadow;
+		g.beginPath();
+		g.arc(-10000, 0, size * 0.8, 0, TAU);
+		g.fill();
+		g.restore();
+
+		for (let i = 0; i < 4; i++) {
+			g.save();
+			g.rotate(0.4 + (i * TAU) / 4);
+			petalShape(g, size * 0.92, size * 0.24);
+			const sepal = g.createLinearGradient(0, 0, 0, -size * 0.92);
+			sepal.addColorStop(0, colours.leafDeep);
+			sepal.addColorStop(1, colours.leaf);
+			g.fillStyle = sepal;
+			g.fill();
+			g.restore();
+		}
+
 		const layers = [
-			{ n: 8, len: 1, breadth: 0.44, alpha: 0.72, tip: colours.lotusDeep, turn: 0 },
-			{ n: 8, len: 0.8, breadth: 0.42, alpha: 0.8, tip: colours.lotusDeep, turn: Math.PI / 8 },
-			{ n: 5, len: 0.55, breadth: 0.4, alpha: 0.85, tip: colours.lotus, turn: 0.3 },
+			{ n: 9, len: 1, breadth: 0.27, turn: 0, tip: colours.lotusDeep },
+			{ n: 9, len: 0.84, breadth: 0.27, turn: Math.PI / 9, tip: colours.lotusDeep },
+			{ n: 8, len: 0.66, breadth: 0.25, turn: 0.2, tip: colours.lotus },
+			{ n: 6, len: 0.46, breadth: 0.22, turn: 0.5, tip: colours.lotus },
 		];
 		for (const layer of layers) {
 			for (let i = 0; i < layer.n; i++) {
-				ctx.save();
-				ctx.rotate(layer.turn + (i * TAU) / layer.n + Math.sin(i * 7.3) * 0.08);
-				paintPetal(size * layer.len * breathe * (1 + Math.sin(i * 3.1) * 0.06), size * layer.breadth * layer.len, layer.alpha, layer.tip);
-				ctx.restore();
+				const length = size * layer.len * lerp(0.94, 1.06, rand());
+				const breadth = length * layer.breadth;
+				g.save();
+				g.rotate(layer.turn + (i * TAU) / layer.n + (rand() - 0.5) * 0.12);
+				g.save();
+				g.shadowColor = colours.shadow;
+				g.shadowBlur = size * 0.05 * px;
+				petalShape(g, length, breadth);
+				const gradient = g.createLinearGradient(0, 0, 0, -length);
+				gradient.addColorStop(0, colours.white);
+				gradient.addColorStop(0.45, colours.petal);
+				gradient.addColorStop(1, layer.tip);
+				g.fillStyle = gradient;
+				g.fill();
+				g.restore();
+				// Le pétale est creusé : un côté passe dans l'ombre, de fines nervures, une arête claire
+				g.save();
+				petalShape(g, length, breadth);
+				g.clip();
+				g.globalCompositeOperation = 'multiply';
+				g.globalAlpha = 0.2;
+				g.fillStyle = colours.lotusDeep;
+				g.beginPath();
+				g.ellipse(breadth * 0.6, -length * 0.5, breadth * 0.6, length * 0.55, 0, 0, TAU);
+				g.fill();
+				g.globalAlpha = 0.2;
+				g.strokeStyle = colours.lotusDeep;
+				g.lineWidth = 0.5;
+				g.beginPath();
+				for (const k of [-0.45, 0.45]) {
+					g.moveTo(0, -length * 0.08);
+					g.quadraticCurveTo(breadth * k, -length * 0.5, breadth * k * 0.3, -length * 0.92);
+				}
+				g.stroke();
+				g.restore();
+				g.globalAlpha = 0.5;
+				g.strokeStyle = colours.white;
+				g.lineWidth = 0.7;
+				g.beginPath();
+				g.moveTo(0, -length * 0.1);
+				g.lineTo(0, -length * 0.9);
+				g.stroke();
+				g.restore();
 			}
 		}
-		// Le cœur : la capsule jaune et sa couronne d'étamines
-		ctx.save();
-		ctx.fillStyle = colours.lotusHeart;
-		ctx.shadowColor = colours.lotusHeart;
-		ctx.shadowBlur = 3 * ratio;
-		ctx.beginPath();
-		ctx.arc(0, 0, size * 0.16, 0, TAU);
-		ctx.fill();
-		ctx.restore();
-		ctx.save();
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.fillStyle = colours.food;
-		ctx.globalAlpha = 0.55;
-		for (let i = 0; i < 14; i++) {
-			const a = (i * TAU) / 14;
-			ctx.beginPath();
-			ctx.arc(Math.cos(a) * size * 0.2, Math.sin(a) * size * 0.2, size * 0.022, 0, TAU);
-			ctx.fill();
-		}
-		for (let i = 0; i < 5; i++) {
-			const a = (i * TAU) / 5 + 0.4;
-			ctx.beginPath();
-			ctx.arc(Math.cos(a) * size * 0.08, Math.sin(a) * size * 0.08, size * 0.018, 0, TAU);
-			ctx.fill();
-		}
-		ctx.restore();
-	}
 
-	function drawBud(size) {
-		// Sépales verts puis le bouton, du vert au rose
-		ctx.save();
-		ctx.fillStyle = colours.padDeep;
-		ctx.globalAlpha = 0.85;
-		ctx.shadowColor = colours.padDeep;
-		ctx.shadowBlur = 2 * ratio;
-		for (const side of [-1, 1]) {
-			ctx.save();
-			ctx.rotate(side * 0.55);
-			petal(size * 0.55, size * 0.2);
-			ctx.fill();
-			ctx.restore();
-		}
-		ctx.restore();
-		petal(size, size * 0.5);
-		const gradient = ctx.createLinearGradient(0, 0, 0, -size);
-		gradient.addColorStop(0, colours.padVein);
-		gradient.addColorStop(0.35, colours.petal);
-		gradient.addColorStop(1, colours.lotusDeep);
-		ctx.save();
-		ctx.globalAlpha = 0.9;
-		ctx.fillStyle = gradient;
-		ctx.shadowColor = colours.lotus;
-		ctx.shadowBlur = 2.5 * ratio;
-		ctx.fill();
-		ctx.restore();
-		ctx.save();
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = 0.4;
-		ctx.strokeStyle = colours.lotusDeep;
-		ctx.lineWidth = 1;
-		ctx.stroke();
-		ctx.beginPath();
-		ctx.moveTo(0, -size * 0.1);
-		ctx.quadraticCurveTo(size * 0.12, -size * 0.55, 0, -size * 0.96);
-		ctx.stroke();
-		ctx.restore();
-	}
-
-	function drawFrog(size, t) {
-		const blink = (t % 4.2) < 0.14;
-		const breath = 1 + Math.sin(t * 2.4) * 0.03;
-		ctx.fillStyle = colours.frog;
-		// pattes arrière
-		for (const side of [-1, 1]) {
-			ctx.beginPath();
-			ctx.ellipse(side * size * 0.62, size * 0.32, size * 0.34, size * 0.2, side * 0.5, 0, TAU);
-			ctx.fill();
-		}
-		ctx.beginPath();
-		ctx.ellipse(0, 0, size * 0.78 * breath, size * 0.62, 0, 0, TAU);
-		ctx.fill();
-		ctx.fillStyle = colours.frogBelly;
-		ctx.beginPath();
-		ctx.ellipse(0, size * 0.2, size * 0.45 * breath, size * 0.34, 0, 0, TAU);
-		ctx.fill();
-		for (const side of [-1, 1]) {
-			ctx.fillStyle = colours.frog;
-			ctx.beginPath();
-			ctx.arc(side * size * 0.38, -size * 0.5, size * 0.27, 0, TAU);
-			ctx.fill();
-			ctx.fillStyle = colours.white;
-			ctx.beginPath();
-			ctx.arc(side * size * 0.38, -size * 0.52, size * 0.18, 0, TAU);
-			ctx.fill();
-			ctx.fillStyle = colours.ink;
-			if (blink) {
-				ctx.fillRect(side * size * 0.38 - size * 0.12, -size * 0.53, size * 0.24, size * 0.04);
-			} else {
-				ctx.beginPath();
-				ctx.arc(side * size * 0.38, -size * 0.5, size * 0.09, 0, TAU);
-				ctx.fill();
+		// Le cœur : deux couronnes d'étamines dorées aux pointes orangées, et le stigmate au centre
+		g.save();
+		g.lineCap = 'round';
+		for (const [count, from, to] of [[44, 0.07, 0.22], [26, 0.05, 0.15]]) {
+			for (let i = 0; i < count; i++) {
+				const a = (i / count) * TAU + rand() * 0.1;
+				const end = size * lerp(to * 0.85, to, rand());
+				g.strokeStyle = colours.lotusHeart;
+				g.lineWidth = Math.max(0.7, size * 0.018);
+				g.beginPath();
+				g.moveTo(Math.cos(a) * size * from, Math.sin(a) * size * from);
+				g.lineTo(Math.cos(a) * end, Math.sin(a) * end);
+				g.stroke();
+				g.fillStyle = colours.food;
+				g.beginPath();
+				g.arc(Math.cos(a) * end, Math.sin(a) * end, Math.max(0.6, size * 0.014), 0, TAU);
+				g.fill();
 			}
-			ctx.fillStyle = colours.blush;
-			ctx.globalAlpha = 0.8;
-			ctx.beginPath();
-			ctx.ellipse(side * size * 0.5, -size * 0.08, size * 0.12, size * 0.07, 0, 0, TAU);
-			ctx.fill();
-			ctx.globalAlpha = 1;
 		}
-		ctx.strokeStyle = colours.ink;
-		ctx.lineWidth = Math.max(1.2, size * 0.04);
-		ctx.lineCap = 'round';
-		ctx.beginPath();
-		ctx.arc(0, -size * 0.14, size * 0.12, 0.25 * Math.PI, 0.75 * Math.PI);
-		ctx.stroke();
+		const heart = g.createRadialGradient(-size * 0.02, -size * 0.02, 0, 0, 0, size * 0.075);
+		heart.addColorStop(0, colours.lotusHeart);
+		heart.addColorStop(1, colours.food);
+		g.fillStyle = heart;
+		g.beginPath();
+		g.arc(0, 0, size * 0.075, 0, TAU);
+		g.fill();
+		g.restore();
 	}
 
-	// La feuille de nénuphar : un bord irrégulier, plusieurs lavis, des nervures peintes et le grain du papier.
-	function padShape(pad, dx = 0, dy = 0) {
-		const notch = 0.3;
-		const steps = pad.edge.length;
-		const point = (k) => {
-			const a = notch + (k / steps) * (TAU - 2 * notch);
-			const r = pad.r * pad.edge[Math.min(k, steps - 1)];
-			return { x: dx + Math.cos(a) * r, y: dy + Math.sin(a) * r };
+	// Un bouton fermé, vu d'en haut : quatre sépales verts qui se rejoignent à la pointe,
+	// un peu de rose qui pointe entre eux, un éclat de lumière.
+	function paintBud(g, px, size) {
+		const r = size * 0.42;
+		g.save();
+		g.shadowColor = colours.shadow;
+		g.shadowBlur = r * 0.3 * px;
+		g.shadowOffsetX = (10000 + r * 0.25) * px;
+		g.shadowOffsetY = r * 0.35 * px;
+		g.fillStyle = colours.shadow;
+		g.beginPath();
+		g.arc(-10000, 0, r, 0, TAU);
+		g.fill();
+		g.restore();
+
+		const body = g.createRadialGradient(-r * 0.2, -r * 0.2, 0, 0, 0, r);
+		body.addColorStop(0, colours.leafLight);
+		body.addColorStop(0.6, colours.leaf);
+		body.addColorStop(1, colours.leafDeep);
+		g.fillStyle = body;
+		g.beginPath();
+		g.arc(0, 0, r, 0, TAU);
+		g.fill();
+		g.save();
+		g.globalAlpha = 0.35;
+		g.lineWidth = r * 0.12;
+		g.strokeStyle = colours.leafUnder;
+		g.beginPath();
+		g.arc(0, 0, r * 0.94, 0, TAU);
+		g.stroke();
+		g.restore();
+		for (let i = 0; i < 4; i++) {
+			const a = 0.3 + (i * TAU) / 4;
+			g.save();
+			g.rotate(a);
+			g.globalAlpha = 0.9;
+			petalShape(g, r * 0.6, r * 0.07);
+			g.fillStyle = colours.lotusDeep;
+			g.fill();
+			g.globalAlpha = 0.6;
+			g.strokeStyle = colours.leafDeep;
+			g.lineWidth = 1;
+			g.beginPath();
+			g.moveTo(0, 0);
+			g.quadraticCurveTo(r * 0.12, -r * 0.55, 0, -r);
+			g.stroke();
+			g.restore();
+		}
+		g.globalCompositeOperation = 'screen';
+		softDot(g, px, -r * 0.35, -r * 0.38, r * 0.4, colours.white, 0.3);
+		g.globalCompositeOperation = 'source-over';
+	}
+
+	// La grenouille verte des mares, vue de dessus, assise sur la feuille, tête vers le haut (-y).
+	// Peau humide vert olive tachée de brun, deux bourrelets dorés le long du dos, une ligne claire
+	// au milieu, pattes arrière repliées en Z et rayées, yeux saillants à iris doré et pupille horizontale.
+	// Tout est en unités de s (la taille de la grenouille).
+	function paintFrog(g, px, s) {
+		const rand = seeded(909);
+		const stroke = (points, width, colour, alpha) => {
+			g.globalAlpha = alpha;
+			g.strokeStyle = colour;
+			g.lineWidth = width * s;
+			g.beginPath();
+			g.moveTo(points[0][0] * s, points[0][1] * s);
+			for (let i = 1; i < points.length; i++) g.lineTo(points[i][0] * s, points[i][1] * s);
+			g.stroke();
 		};
-		ctx.beginPath();
-		ctx.moveTo(dx, dy);
-		const first = point(0);
-		ctx.lineTo(first.x, first.y);
-		for (let k = 1; k < steps; k++) {
-			const here = point(k);
-			const next = point(k + 1);
-			ctx.quadraticCurveTo(here.x, here.y, (here.x + next.x) / 2, (here.y + next.y) / 2);
+		// Un segment de patte effilé (plus épais à la base), modelé : peau, bord dans l'ombre, fil de lumière
+		const limb = (a, b, w1, w2, side) => {
+			const ax = a[0] * side * s;
+			const ay = a[1] * s;
+			const ex = b[0] * side * s;
+			const ey = b[1] * s;
+			const l = Math.hypot(ex - ax, ey - ay);
+			const nx = -(ey - ay) / l;
+			const ny = (ex - ax) / l;
+			const h1 = (w1 * s) / 2;
+			const h2 = (w2 * s) / 2;
+			const path = new Path2D();
+			path.moveTo(ax + nx * h1, ay + ny * h1);
+			path.lineTo(ex + nx * h2, ey + ny * h2);
+			path.arc(ex, ey, h2, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, true);
+			path.lineTo(ax - nx * h1, ay - ny * h1);
+			path.arc(ax, ay, h1, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) + Math.PI, true);
+			path.closePath();
+			g.globalAlpha = 1;
+			g.fillStyle = colours.frogSkin;
+			g.fill(path);
+			g.save();
+			g.clip(path);
+			g.globalAlpha = 0.4;
+			g.strokeStyle = colours.frogDark;
+			g.lineWidth = Math.max(h1, h2) * 0.9;
+			g.stroke(path);
+			g.restore();
+			g.globalAlpha = 0.22;
+			g.strokeStyle = colours.white;
+			g.lineWidth = Math.max(0.6, h2 * 0.35);
+			g.beginPath();
+			g.moveTo(ax - nx * h1 * 0.3 * side, ay - ny * h1 * 0.3 * side);
+			g.lineTo(ex - nx * h2 * 0.3 * side, ey - ny * h2 * 0.3 * side);
+			g.stroke();
+		};
+
+		// L'ombre portée sur la feuille
+		g.save();
+		g.shadowColor = colours.shadow;
+		g.shadowBlur = s * 0.25 * px;
+		g.shadowOffsetX = (10000 + s * 0.12) * px;
+		g.shadowOffsetY = s * 0.18 * px;
+		g.fillStyle = colours.shadow;
+		g.beginPath();
+		g.ellipse(-10000, 0.1 * s, 0.75 * s, 1 * s, 0, 0, TAU);
+		g.fill();
+		g.restore();
+
+		g.save();
+		g.lineCap = 'round';
+		g.lineJoin = 'round';
+		for (const side of [-1, 1]) {
+			const m = (points) => points.map(([x, y]) => [x * side, y]);
+			// Patte arrière : la cuisse part vers l'avant, le tibia revient, le pied file vers l'arrière
+			const hip = [0.32, 0.48];
+			const knee = [0.8, 0.02];
+			const ankle = [0.6, 0.78];
+			limb(hip, knee, 0.3, 0.17, side);
+			limb(knee, ankle, 0.16, 0.09, side);
+			// Les bandes sombres en travers de la patte
+			for (const [from, to, k] of [[hip, knee, 0.35], [hip, knee, 0.68], [knee, ankle, 0.3], [knee, ankle, 0.65]]) {
+				const x = from[0] + (to[0] - from[0]) * k;
+				const y = from[1] + (to[1] - from[1]) * k;
+				const dx = to[0] - from[0];
+				const dy = to[1] - from[1];
+				const l = Math.hypot(dx, dy);
+				const w = from === hip ? 0.11 : 0.075;
+				stroke(m([[x - (dy / l) * w, y + (dx / l) * w], [x + (dy / l) * w, y - (dx / l) * w]]), 0.045, colours.frogDark, 0.55);
+			}
+			// Le pied palmé : cinq longs doigts et la palmure entre eux
+			const toes = [[0.62, 1.32], [0.78, 1.34], [0.93, 1.25], [1.04, 1.1], [1.08, 0.95]];
+			g.globalAlpha = 0.55;
+			g.fillStyle = colours.frogSkin;
+			g.beginPath();
+			g.moveTo(ankle[0] * side * s, ankle[1] * s);
+			for (const [x, y] of toes) g.lineTo(x * side * s * 0.97, y * s * 0.97);
+			g.closePath();
+			g.fill();
+			for (const toe of toes) {
+				stroke(m([ankle, [(ankle[0] + toe[0]) / 2 + 0.03, (ankle[1] + toe[1]) / 2], toe]), 0.05, colours.frogSkin, 1);
+				g.globalAlpha = 1;
+				g.fillStyle = colours.frogSkin;
+				g.beginPath();
+				g.arc(toe[0] * side * s, toe[1] * s, 0.035 * s, 0, TAU);
+				g.fill();
+			}
+			// Patte avant, courte, les doigts écartés devant l'épaule
+			const shoulder = [0.32, -0.2];
+			const elbow = [0.52, -0.1];
+			const wrist = [0.5, -0.36];
+			limb(shoulder, elbow, 0.13, 0.08, side);
+			limb(elbow, wrist, 0.08, 0.06, side);
+			for (const finger of [[0.42, -0.5], [0.52, -0.54], [0.61, -0.49], [0.64, -0.4]]) {
+				stroke(m([wrist, finger]), 0.04, colours.frogSkin, 1);
+			}
 		}
-		const last = point(steps);
-		ctx.lineTo(last.x, last.y);
-		ctx.closePath();
+		g.restore();
+
+		// Le corps : museau arrondi, tête large, dos qui s'élargit vers les hanches
+		const body = new Path2D();
+		body.moveTo(0, -1.0 * s);
+		body.bezierCurveTo(0.12 * s, -1.0 * s, 0.32 * s, -0.78 * s, 0.4 * s, -0.5 * s);
+		body.bezierCurveTo(0.44 * s, -0.32 * s, 0.4 * s, -0.18 * s, 0.43 * s, 0.0 * s);
+		body.bezierCurveTo(0.5 * s, 0.25 * s, 0.48 * s, 0.6 * s, 0.26 * s, 0.74 * s);
+		body.bezierCurveTo(0.12 * s, 0.8 * s, -0.12 * s, 0.8 * s, -0.26 * s, 0.74 * s);
+		body.bezierCurveTo(-0.48 * s, 0.6 * s, -0.5 * s, 0.25 * s, -0.43 * s, 0.0 * s);
+		body.bezierCurveTo(-0.4 * s, -0.18 * s, -0.44 * s, -0.32 * s, -0.4 * s, -0.5 * s);
+		body.bezierCurveTo(-0.32 * s, -0.78 * s, -0.12 * s, -1.0 * s, 0, -1.0 * s);
+		body.closePath();
+
+		g.save();
+		const skin = g.createRadialGradient(-0.1 * s, -0.2 * s, 0.05 * s, 0, 0, 0.85 * s);
+		skin.addColorStop(0, colours.frogLight);
+		skin.addColorStop(0.6, colours.frogSkin);
+		skin.addColorStop(1, colours.frogSkin);
+		g.fillStyle = skin;
+		g.fill(body);
+		g.clip(body);
+
+		// Les taches brunes du dos et des flancs, irrégulières
+		for (let i = 0; i < 13; i++) {
+			const x = lerp(-0.42, 0.42, rand()) * s;
+			const y = lerp(-0.3, 0.68, rand()) * s;
+			if (Math.abs(x) < 0.08 * s) continue;
+			g.globalAlpha = lerp(0.45, 0.75, rand());
+			g.fillStyle = colours.frogDark;
+			g.beginPath();
+			g.ellipse(x, y, lerp(0.04, 0.09, rand()) * s, lerp(0.03, 0.07, rand()) * s, rand() * Math.PI, 0, TAU);
+			g.fill();
+		}
+
+		// Ligne claire au milieu du dos, du museau aux hanches
+		g.globalAlpha = 0.4;
+		g.strokeStyle = colours.frogRidge;
+		g.lineWidth = 0.025 * s;
+		g.beginPath();
+		g.moveTo(0, -0.88 * s);
+		g.quadraticCurveTo(0.01 * s, 0, 0, 0.72 * s);
+		g.stroke();
+
+		// Les deux bourrelets dorés, de l'arrière de l'œil jusqu'aux hanches, ombrés côté extérieur
+		for (const side of [-1, 1]) {
+			const ridge = () => {
+				g.beginPath();
+				g.moveTo(0.3 * side * s, -0.42 * s);
+				g.bezierCurveTo(0.36 * side * s, -0.1 * s, 0.36 * side * s, 0.25 * s, 0.27 * side * s, 0.6 * s);
+			};
+			g.globalAlpha = 0.25;
+			g.strokeStyle = colours.frogDark;
+			g.lineWidth = 0.06 * s;
+			g.save();
+			g.translate(0.03 * side * s, 0);
+			ridge();
+			g.stroke();
+			g.restore();
+			g.globalAlpha = 0.5;
+			g.strokeStyle = colours.frogRidge;
+			g.lineWidth = 0.035 * s;
+			ridge();
+			g.stroke();
+		}
+
+		// Les flancs tournent dans l'ombre
+		g.globalCompositeOperation = 'multiply';
+		g.strokeStyle = colours.frogDark;
+		for (const [w, a] of [[0.34, 0.12], [0.2, 0.14], [0.08, 0.16]]) {
+			g.globalAlpha = a;
+			g.lineWidth = w * s;
+			g.stroke(body);
+		}
+		g.globalCompositeOperation = 'source-over';
+
+		// Le tympan, un disque brun derrière chaque œil
+		for (const side of [-1, 1]) {
+			g.globalAlpha = 0.75;
+			g.fillStyle = colours.frogDark;
+			g.beginPath();
+			g.arc(0.38 * side * s, -0.33 * s, 0.065 * s, 0, TAU);
+			g.fill();
+		}
+
+		// Peau humide : de larges reflets doux et quelques éclats nets
+		g.globalCompositeOperation = 'screen';
+		softDot(g, px, -0.12 * s, -0.15 * s, 0.35 * s, colours.white, 0.22);
+		softDot(g, px, 0.05 * s, 0.35 * s, 0.22 * s, colours.white, 0.14);
+		g.globalCompositeOperation = 'source-over';
+		g.fillStyle = colours.white;
+		for (const [x, y, r] of [[-0.18, -0.1, 0.025], [0.12, 0.2, 0.02], [-0.08, 0.45, 0.018], [0.05, -0.7, 0.02]]) {
+			g.globalAlpha = 0.7;
+			g.beginPath();
+			g.arc(x * s, y * s, r * s, 0, TAU);
+			g.fill();
+		}
+		g.restore();
+
+		// Les narines au bout du museau
+		g.save();
+		g.fillStyle = colours.frogDark;
+		for (const side of [-1, 1]) {
+			g.globalAlpha = 0.9;
+			g.beginPath();
+			g.ellipse(0.08 * side * s, -0.86 * s, 0.022 * s, 0.014 * s, 0, 0, TAU);
+			g.fill();
+		}
+
+		// Les yeux saillants : l'orbite, l'iris doré piqueté, la pupille horizontale, un reflet
+		for (const side of [-1, 1]) {
+			const x = 0.3 * side * s;
+			const y = -0.56 * s;
+			g.globalAlpha = 0.6;
+			g.fillStyle = colours.frogDark;
+			g.beginPath();
+			g.arc(x, y + 0.02 * s, 0.17 * s, 0, TAU);
+			g.fill();
+			g.globalAlpha = 1;
+			const iris = g.createRadialGradient(x - 0.03 * s, y - 0.03 * s, 0, x, y, 0.14 * s);
+			iris.addColorStop(0, colours.frogIris);
+			iris.addColorStop(1, colours.frogDark);
+			g.fillStyle = iris;
+			g.beginPath();
+			g.arc(x, y, 0.14 * s, 0, TAU);
+			g.fill();
+			g.fillStyle = colours.frogDark;
+			for (let i = 0; i < 7; i++) {
+				const a = rand() * TAU;
+				const d = lerp(0.06, 0.12, rand()) * s;
+				g.globalAlpha = 0.5;
+				g.beginPath();
+				g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 0.012 * s, 0, TAU);
+				g.fill();
+			}
+			g.globalAlpha = 1;
+			g.fillStyle = colours.ink;
+			g.beginPath();
+			g.ellipse(x, y, 0.08 * s, 0.04 * s, 0, 0, TAU);
+			g.fill();
+			// La paupière supérieure, un bourrelet de peau côté intérieur
+			g.globalAlpha = 0.9;
+			g.strokeStyle = colours.frogSkin;
+			g.lineWidth = 0.05 * s;
+			g.beginPath();
+			g.arc(x, y, 0.14 * s, side > 0 ? Math.PI * 0.95 : -Math.PI * 0.45, side > 0 ? Math.PI * 1.45 : Math.PI * 0.05);
+			g.stroke();
+			g.globalAlpha = 0.9;
+			g.fillStyle = colours.white;
+			g.beginPath();
+			g.arc(x - 0.045 * s, y - 0.05 * s, 0.028 * s, 0, TAU);
+			g.fill();
+		}
+		g.restore();
 	}
 
 	function drawPad(pad, t) {
 		const y = pad.y - window.scrollY;
 		if (y < -pad.r * 2 || y > height + pad.r * 2) return;
-		const bob = Math.sin(t * 0.6 + pad.phase) * 0.05;
-		ctx.save();
-		ctx.translate(pad.x, y + Math.sin(t * 0.5 + pad.phase) * 2);
-		ctx.rotate(pad.angle + bob);
-
-		// Ombre floue sur l'eau
-		const away = 10000;
-		ctx.save();
-		ctx.shadowColor = colours.shadow;
-		ctx.shadowBlur = pad.r * 0.12 * ratio;
-		ctx.shadowOffsetX = (away + pad.r * 0.08) * ratio;
-		ctx.shadowOffsetY = pad.r * 0.12 * ratio;
-		padShape(pad, -away, 0);
-		ctx.fillStyle = colours.shadow;
-		ctx.fill();
-		ctx.restore();
-
-		// Premier lavis, qui fuse sur le bord
-		padShape(pad);
-		ctx.save();
-		ctx.globalAlpha = 0.86;
-		ctx.fillStyle = colours.pad;
-		ctx.shadowColor = colours.pad;
-		ctx.shadowBlur = 4 * ratio;
-		ctx.fill();
-		ctx.restore();
-
-		ctx.save();
-		padShape(pad);
-		ctx.clip();
-		// Une flaque plus claire côté lumière, une plus sombre côté ombre
-		ctx.globalAlpha = 0.45;
-		ctx.fillStyle = colours.padVein;
-		ctx.beginPath();
-		ctx.ellipse(-pad.r * 0.25, -pad.r * 0.2, pad.r * 0.55, pad.r * 0.42, pad.phase, 0, TAU);
-		ctx.shadowColor = colours.padVein;
-		ctx.shadowBlur = pad.r * 0.2 * ratio;
-		ctx.fill();
-		ctx.shadowBlur = 0;
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = 0.3;
-		ctx.fillStyle = colours.padDeep;
-		ctx.beginPath();
-		ctx.ellipse(pad.r * 0.35, pad.r * 0.3, pad.r * 0.5, pad.r * 0.35, pad.phase + 1, 0, TAU);
-		ctx.fill();
-		// Le pigment qui se dépose au bord
-		ctx.globalAlpha = 0.32;
-		ctx.strokeStyle = colours.padDeep;
-		ctx.lineWidth = pad.r * 0.14;
-		padShape(pad);
-		ctx.stroke();
-		// Nervures, légèrement courbes, du centre vers le bord
-		ctx.globalAlpha = 0.35;
-		ctx.lineWidth = Math.max(0.8, pad.r * 0.014);
-		ctx.lineCap = 'round';
-		for (let i = 0; i < 11; i++) {
-			const a = 0.55 + (i * (TAU - 1.1)) / 10;
-			const bend = Math.sin(i * 2.7) * 0.08;
-			ctx.beginPath();
-			ctx.moveTo(Math.cos(a) * pad.r * 0.06, Math.sin(a) * pad.r * 0.06);
-			ctx.quadraticCurveTo(Math.cos(a + bend) * pad.r * 0.5, Math.sin(a + bend) * pad.r * 0.5, Math.cos(a) * pad.r * 0.88, Math.sin(a) * pad.r * 0.88);
-			ctx.stroke();
+		if (!pad.sprite) {
+			pad.sprite = makeSprite(pad.r * 1.25, (g, px) => paintPad(g, px, pad.r, pad.seed));
+			pad.shadow = makeSprite(pad.r * 1.25, (g, px) => paintPadShadow(g, px, pad.r, pad.seed));
 		}
-		if (!grain) buildGrain();
-		ctx.globalAlpha = 0.2;
-		ctx.fillStyle = grain;
-		ctx.fillRect(-pad.r * 1.2, -pad.r * 1.2, pad.r * 2.4, pad.r * 2.4);
-		ctx.restore();
+		const bob = Math.sin(t * 0.6 + pad.phase) * 0.05;
+		const lift = Math.sin(t * 0.5 + pad.phase) * 2;
+		const half = pad.r * 1.25;
 
-		// Contour discret, comme un trait de pinceau qui sèche
+		// L'ombre tombe sur le fond, décalée vers le bas à droite ; la feuille flotte au-dessus
 		ctx.save();
-		ctx.globalCompositeOperation = 'multiply';
-		ctx.globalAlpha = 0.4;
-		ctx.strokeStyle = colours.padDeep;
-		ctx.lineWidth = 1.2;
-		padShape(pad);
-		ctx.stroke();
+		ctx.translate(pad.x + pad.r * 0.1, y + lift + pad.r * 0.15);
+		ctx.rotate(pad.angle + bob);
+		ctx.drawImage(pad.shadow, -half, -half, half * 2, half * 2);
 		ctx.restore();
+		ctx.save();
+		ctx.translate(pad.x, y + lift);
+		ctx.rotate(pad.angle + bob);
+		ctx.drawImage(pad.sprite, -half, -half, half * 2, half * 2);
 		ctx.restore();
 
-		// Fleurs et grenouille restent droites, posées sur la feuille
+		// Fleurs et grenouille restent droites, posées sur la feuille, à l'opposé de l'encoche
 		const cx = pad.x - Math.cos(pad.angle) * pad.r * 0.2;
 		const cy = y - Math.sin(pad.angle) * pad.r * 0.2;
 		ctx.save();
-		ctx.translate(cx, cy + Math.sin(t * 0.5 + pad.phase) * 2);
+		ctx.translate(cx, cy + lift);
 		if (pad.lotus) {
+			const size = pad.r * 0.58;
+			if (!pad.flower) pad.flower = makeSprite(size * 1.2, (g, px) => paintLotus(g, px, size, pad.seed));
+			const breathe = 1 + Math.sin(t * 0.8 + pad.phase) * 0.02;
+			const extent = size * 1.2 * breathe;
 			ctx.rotate(Math.sin(t * 0.4 + pad.phase) * 0.08);
-			drawLotus(pad.r * 0.58, t + pad.phase);
+			ctx.drawImage(pad.flower, -extent, -extent, extent * 2, extent * 2);
 		} else if (pad.bud) {
-			ctx.rotate(-0.2 + Math.sin(t * 0.7 + pad.phase) * 0.06);
-			drawBud(pad.r * 0.45);
+			const size = pad.r * 0.45;
+			if (!pad.flower) pad.flower = makeSprite(size * 0.7, (g, px) => paintBud(g, px, size));
+			ctx.rotate(Math.sin(t * 0.7 + pad.phase) * 0.06);
+			ctx.drawImage(pad.flower, -size * 0.7, -size * 0.7, size * 1.4, size * 1.4);
 		} else if (pad.frog) {
-			drawFrog(pad.r * 0.42, t + pad.phase);
+			const size = pad.r * 0.42;
+			if (!pad.flower) pad.flower = makeSprite(size * 1.5, (g, px) => paintFrog(g, px, size));
+			// Elle respire : les flancs gonflent à peine
+			const breath = 1 + Math.sin(t * 2.4 + pad.phase) * 0.012;
+			ctx.rotate(-0.35);
+			ctx.drawImage(pad.flower, -size * 1.5 * breath, -size * 1.5, size * 3 * breath, size * 3);
 		}
 		ctx.restore();
 	}
@@ -1283,7 +1811,21 @@ if (canvas) {
 		drawRings();
 		for (const pad of pads) drawPad(pad, clock);
 		drawPetals(dt);
-		if (moving) drawFly(dt);
+		if (moving && night < 0.5) drawFly(dt);
+		if (moving && night !== nightTarget) {
+			night += (nightTarget - night) * Math.min(1, dt * 3.5);
+			if (Math.abs(nightTarget - night) < 0.004) night = nightTarget;
+		}
+		// Clair de lune : un voile bleu posé uniquement sur ce qui est déjà dessiné.
+		if (night > 0.01) {
+			ctx.save();
+			ctx.globalCompositeOperation = 'source-atop';
+			ctx.globalAlpha = night;
+			ctx.fillStyle = colours.moonVeil;
+			ctx.fillRect(0, 0, width, height);
+			ctx.restore();
+		}
+		drawFireflies(dt);
 	}
 
 	function loop(time) {
@@ -1304,6 +1846,49 @@ if (canvas) {
 		frame = requestAnimationFrame(loop);
 	}
 
+	// Le nénuphar sous le portrait de l'accueil : peint comme ceux de l'étang, encoche en bas à gauche,
+	// ombre comprise, puis posé en image de fond (sans rien bloquer, après le premier dessin).
+	function paintHeroLily() {
+		const lily = document.querySelector('.lily');
+		if (!lily) return;
+		const r = (lily.getBoundingClientRect().width * 1.2) / 2;
+		if (r < 10) return;
+		const px = Math.min(window.devicePixelRatio || 1, 2);
+		const extent = r * 1.25;
+		const size = Math.ceil(extent * 2 * px);
+		const seed = 4242;
+		const flat = document.createElement('canvas');
+		flat.width = flat.height = size;
+		const g = flat.getContext('2d');
+		g.translate(size / 2, size / 2);
+		g.scale(px, px);
+		paintPad(g, px, r, seed);
+		const shadow = document.createElement('canvas');
+		shadow.width = shadow.height = size;
+		const sg = shadow.getContext('2d');
+		sg.translate(size / 2, size / 2);
+		sg.scale(px, px);
+		paintPadShadow(sg, px, r, seed);
+		// Les ombres de canevas ne tournent pas avec le repère : on peint à plat, puis on tourne l'image.
+		const out = document.createElement('canvas');
+		out.width = out.height = size;
+		const o = out.getContext('2d');
+		const notch = (133 * Math.PI) / 180;
+		o.save();
+		o.translate(size / 2 + r * 0.06 * px, size / 2 + r * 0.1 * px);
+		o.rotate(notch);
+		o.drawImage(shadow, -size / 2, -size / 2);
+		o.restore();
+		o.translate(size / 2, size / 2);
+		o.rotate(notch);
+		o.drawImage(flat, -size / 2, -size / 2);
+		out.toBlob((blob) => {
+			if (!blob) return;
+			lily.style.setProperty('--lily-pad', `url("${URL.createObjectURL(blob)}")`);
+			lily.classList.add('has-pad');
+		});
+	}
+
 	// Une scène posée avant le premier dessin : les koïs ont déjà nagé quelques secondes.
 	resize();
 	buildZones();
@@ -1311,6 +1896,7 @@ if (canvas) {
 	for (let i = 0; i < 180; i++) { clock += 1 / 60; for (const fish of koi) steer(fish, 1 / 60); }
 	rings = [];
 	render();
+	window.setTimeout(paintHeroLily, 120);
 
 	window.addEventListener('resize', () => { resize(); buildZones(); render(); });
 	new MutationObserver(scheduleZones).observe(document.body, { childList: true, subtree: true });
@@ -1338,6 +1924,13 @@ if (canvas) {
 			});
 		}
 		rings.push({ x: event.clientX, y: event.clientY, born: clock, size: 30 });
+	});
+
+	onThemeChange((toNight, instant) => {
+		nightTarget = toNight ? 1 : 0;
+		if (toNight) fly = null;
+		if (instant || isStill()) night = nightTarget;
+		if (isStill()) draw(0);
 	});
 
 	new MutationObserver(() => {

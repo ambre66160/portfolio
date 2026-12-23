@@ -1,3 +1,5 @@
+import { syncThemeToggles } from './theme.js';
+
 async function loadPartial(slot, path) {
 	if (!slot) return;
 	try {
@@ -52,3 +54,4 @@ await Promise.all([
 	loadPartial(document.querySelector('[data-site-footer]'), 'assets/partials/footer.html'),
 ]);
 initializeNavigation();
+syncThemeToggles();

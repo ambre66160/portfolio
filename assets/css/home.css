@@ -186,6 +186,62 @@ body.pond-page {
 
 .projects-header--pond .projects-nav__toggle { display: none; }
 
+/* Jour / nuit : un soleil qui se ronge en croissant de lune */
+.theme-toggle {
+	display: inline-grid;
+	flex: none;
+	width: 48px;
+	height: 48px;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: color-mix(in oklab, var(--color-light) 78%, transparent);
+	box-shadow: var(--edge-light), var(--shadow-float);
+	color: var(--color-ink);
+	cursor: pointer;
+	transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.theme-toggle:hover { background: var(--color-light); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+.theme-toggle svg { overflow: visible; }
+.theme-toggle__orb,
+.theme-toggle__bite,
+.theme-toggle__rays {
+	transform-box: view-box;
+	transform-origin: 12px 12px;
+	transition: transform 600ms var(--ease-out), opacity 400ms var(--ease-out);
+}
+
+.theme-toggle__bite { transform: translate(10px, -10px); }
+[data-theme="night"] .theme-toggle__orb { transform: scale(1.55); }
+[data-theme="night"] .theme-toggle__bite { transform: none; }
+[data-theme="night"] .theme-toggle__rays { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+[data-theme="night"] .theme-toggle { color: var(--pond-koi-gold); }
+
+/* Le passage : en cercle depuis le bouton (transition de vue), sinon un fondu de couleurs */
+.is-theme-switching::view-transition-old(root),
+.is-theme-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+.is-theme-fading,
+.is-theme-fading *,
+.is-theme-fading *::before,
+.is-theme-fading *::after {
+	transition: background-color 600ms var(--ease-in-out), color 600ms var(--ease-in-out), border-color 600ms var(--ease-in-out), box-shadow 600ms var(--ease-in-out) !important;
+}
+
+/* La nuit, les photos baissent un peu la lumière pour ne pas éblouir */
+[data-theme="night"] main img { filter: brightness(0.9) saturate(0.95); }
+
+/* La nuit, le bord du bassin garde un texte clair */
+[data-theme="night"] .pond-page .site-footer {
+	--color-pale: oklch(95% 0.018 190);
+	--color-pale-2: oklch(84% 0.03 195);
+}
+
 /* L'accueil : le nom à gauche, le portrait posé sur un nénuphar à droite */
 .surface {
 	display: grid;
@@ -815,6 +871,12 @@ body.pond-page {
 	}
 	.projects-header--pond .projects-nav__menu.is-open { display: flex; }
 	.projects-header--pond .projects-nav__hire { min-height: 48px; padding-inline: var(--space-md); }
+	.projects-header--pond .projects-nav__toggle { flex: none; }
+}
+
+@media (max-width: 30rem) {
+	.theme-toggle { width: 44px; height: 44px; }
+	.projects-header--pond .projects-nav__toggle { width: 44px; height: 44px; }
 }
 
 @media (max-width: 767px) {
@@ -834,3 +896,18 @@ body.pond-page {
 	.floor__copy:active { transform: none; }
 	.floor__copy.is-copied::after { animation: none; }
 }
+
+/* La nuit, le nénuphar du portrait passe dans l'ombre bleue de l'étang */
+[data-theme="night"] .lily::before { filter: url("#watercolour-edge") brightness(0.58) saturate(0.8) hue-rotate(12deg); }
+[data-theme="night"] .lily img { border-color: oklch(30% 0.04 228); }
+
+/* Le nénuphar du portrait, peint d'après nature par le script de l'étang (ombre comprise) */
+.lily.has-pad::before {
+	background: var(--lily-pad) center / 125% 125% no-repeat;
+	border-radius: 0;
+	box-shadow: none;
+	filter: none;
+	mask: none;
+	opacity: 1;
+}
+[data-theme="night"] .lily.has-pad::before { filter: brightness(0.6) saturate(0.85); }

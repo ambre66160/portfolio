@@ -36,12 +36,17 @@
   --pond-koi-orange: oklch(69% 0.175 46); --pond-koi-orange-deep: oklch(55% 0.17 38);
   --pond-koi-red: oklch(56% 0.2 29); --pond-koi-red-deep: oklch(44% 0.17 25); --pond-koi-gold: oklch(85% 0.14 82);
   --pond-koi-white: oklch(97.5% 0.012 80); --pond-koi-ink: oklch(25% 0.02 250);
-  --pond-koi-shade: oklch(70% 0.07 275); --pond-shadow: oklch(36% 0.08 205 / 0.24);
+  --pond-koi-shade: oklch(76% 0.03 240); --pond-shadow: oklch(36% 0.08 205 / 0.24);
   --pond-pad: oklch(74% 0.13 140); --pond-pad-deep: oklch(62% 0.13 145); --pond-pad-vein: oklch(84% 0.1 135);
   --pond-lotus: oklch(87% 0.08 355); --pond-lotus-deep: oklch(76% 0.13 355); --pond-lotus-heart: oklch(90% 0.13 95);
-  --pond-frog: oklch(76% 0.15 135); --pond-frog-belly: oklch(92% 0.08 120); --pond-blush: oklch(80% 0.1 15);
+  --pond-frog-skin: oklch(60% 0.12 118); --pond-frog-light: oklch(72% 0.13 112); --pond-frog-dark: oklch(36% 0.06 95);
+  --pond-frog-ridge: oklch(80% 0.11 95); --pond-frog-iris: oklch(78% 0.13 80);
   --pond-petal: oklch(93% 0.045 355); --pond-wing: oklch(97% 0.02 200 / 0.7); --pond-dragonfly: oklch(55% 0.14 230);
   --pond-ring: oklch(99% 0.01 190 / 0.7); --pond-food: oklch(66% 0.11 60);
+  /* Feuilles de nymphéa, d'après nature : vert cireux, revers bordeaux, taches jaunies */
+  --pond-leaf: oklch(60% 0.125 135); --pond-leaf-deep: oklch(45% 0.1 145); --pond-leaf-light: oklch(73% 0.13 125);
+  --pond-leaf-under: oklch(46% 0.1 18); --pond-leaf-old: oklch(62% 0.11 85);
+  --pond-moon-veil: oklch(24% 0.06 250 / 0.42); --pond-firefly: oklch(93% 0.15 105);
 
   --color-accent: var(--color-lotus); --color-accent-hi: var(--color-lotus-hi); --color-accent-ink: var(--color-ink);
   --color-focus: var(--color-ink);
@@ -54,4 +59,41 @@
   --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --radius-pad: 32px; --radius-card: 24px; --radius-inner: 16px; --radius-pill: 999px; --rule-hair: 1px;
   --tracking-display: -0.035em; --display-weight: 500;
+
+  /* Ce que l'eau reflète et laisse voir : lumière des caustiques, ciel, fond de galets */
+  --water-caustic: oklch(99.4% 0.01 160);
+  --water-sky: oklch(98% 0.025 215);
+  --water-bed: oklch(80% 0.045 95);
+}
+
+/* La nuit sur l'étang : eau d'encre bleue, clair de lune, lucioles.
+ * Les jetons de surface s'inversent : l'encre devient clair de lune, les panneaux deviennent verre sombre. */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --water-0: oklch(31% 0.05 222); --water-0-deep: oklch(25% 0.05 230);
+  --water-1: oklch(28% 0.048 225); --water-1-deep: oklch(22% 0.045 232);
+  --water-2: oklch(25% 0.045 228); --water-2-deep: oklch(19% 0.042 235);
+  --water-3: oklch(21% 0.04 232); --water-3-deep: oklch(16% 0.036 238);
+  --water-4: oklch(17% 0.032 236); --water-4-deep: oklch(13% 0.028 240);
+  --water-caustic: oklch(82% 0.06 200);
+  --water-sky: oklch(42% 0.06 250);
+  --water-bed: oklch(52% 0.035 230);
+  --color-light: oklch(25% 0.04 230);
+
+  --color-paper: oklch(21% 0.038 232); --color-paper-2: oklch(31% 0.042 228);
+  --color-ink: oklch(95% 0.018 190); --color-ink-2: oklch(87% 0.026 195); --color-muted: oklch(79% 0.03 200);
+  --color-pale: oklch(19% 0.036 232); --color-pale-2: oklch(27% 0.04 230);
+  --color-rule: oklch(95% 0.018 190 / 0.16);
+
+  --color-lotus: oklch(50% 0.12 355); --color-lotus-hi: oklch(56% 0.13 355); --color-lotus-ink: oklch(84% 0.08 355);
+  --color-lily: oklch(37% 0.07 150); --color-lily-ink: oklch(91% 0.08 135);
+  --color-koi: oklch(72% 0.15 55);
+  --color-error: oklch(74% 0.15 27); --color-success: oklch(78% 0.12 150);
+
+  --pond-shadow: oklch(8% 0.03 235 / 0.5);
+  --pond-ring: oklch(88% 0.05 200 / 0.55);
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.1), inset 0 0 0 1px oklch(100% 0 0 / 0.07);
+  --shadow-float: 14px 26px 48px -24px oklch(6% 0.03 235 / 0.8), 2px 4px 8px -3px oklch(6% 0.03 235 / 0.4);
+  --shadow-deep: 18px 34px 64px -28px oklch(4% 0.02 235 / 0.9);
 }
